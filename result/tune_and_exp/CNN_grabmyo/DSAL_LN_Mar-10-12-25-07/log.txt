@@ -1,0 +1,700 @@
+args=namespace(data='grabmyo', encoder='CNN', agent='DSAL', norm='LN', Kphase=False, onei=False, base_ratio=0.5, base_train=True, earlystop=True, Adam=False, LinearProbe=2, BufferLinearProbe=False, scenario='class', runs=5, runs_val=2, seed=1234, verbose=False, path_prefix='/home/liujiali/Documents/gitLib/N-StationaryCIL/result/tune_and_exp', fix_order=False, reuse_best=False, tsne=False, tsne_g=False, cf_matrix=True, epochs=100, tune=False, ablation=False, teacher_eval=False, er_mode='task', buffer_tracker=False, early_stop=True, patience=5, input_norm='LN', mem_budget=0.05, head='Linear', criterion='CE', ncm_classifier=False, er_sub_type='balanced', en_ray=True, device='cuda', exp_path='/home/liujiali/Documents/gitLib/N-StationaryCIL/result/tune_and_exp/CNN_grabmyo/DSAL_LN_Mar-10-12-25-07')
+
+ ######## Run 0, cls_order :[13, 11, 0, 12, 14, 2, 10, 7, 1, 9, 8, 4, 5, 6, 3, 15] ########
+namespace(data='grabmyo', encoder='CNN', agent='DSAL', norm='LN', Kphase=False, onei=False, base_ratio=0.5, base_train=True, earlystop=True, Adam=False, LinearProbe=2, BufferLinearProbe=False, scenario='class', runs=5, runs_val=2, seed=1234, verbose=True, path_prefix='/home/liujiali/Documents/gitLib/N-StationaryCIL/result/tune_and_exp', fix_order=False, reuse_best=False, tsne=False, tsne_g=False, cf_matrix=True, epochs=100, tune=False, ablation=False, teacher_eval=False, er_mode='task', buffer_tracker=False, early_stop=True, patience=5, input_norm='LN', mem_budget=0.05, head='Linear', criterion='CE', ncm_classifier=False, er_sub_type='balanced', en_ray=False, device='cuda', exp_path='/home/liujiali/Documents/gitLib/N-StationaryCIL/result/tune_and_exp/CNN_grabmyo/DSAL_LN_Mar-10-12-25-07', run_id=0, feature_dim=128, n_layers=4, dropout=0.3, buffer_size=8192, gamma=0.1, separate_decay=True, label_smoothing=0, momentum=0.9, compensation_ratio=1, gamma_comp=0.001, lr=0.001, lradj='TST', batch_size=64, weight_decay=0, stream_split='exp')
+Create exp stream : 5 tasks,  classes order [10, 7, 1, 9, 8, 4, 5, 6, 3, 15] 
+Input shape (L, D): (128, 28)
+Training set size: 20315; Val set size: 2260; Test set size: 7525
+
+--> Task 0: 2 classes in total
+[DEBUG] Base task: training backbone with BP
+Epoch 1/100: Accuracy = 78.85278188084688, Loss = 0.0
+Epoch 1/100: Accuracy = 87.38938053097345, Loss = 0.29054042883217335
+Epoch 2/100: Accuracy = 88.57705563761694, Loss = 0.0
+Epoch 2/100: Accuracy = 94.02654867256636, Loss = 0.2013473827391863
+Epoch 3/100: Accuracy = 91.90054160512064, Loss = 0.0
+Epoch 3/100: Accuracy = 93.80530973451327, Loss = 0.16787350550293922
+Epoch 4/100: Accuracy = 93.77154111275235, Loss = 0.0
+Epoch 4/100: Accuracy = 94.46902654867256, Loss = 0.17751005000900477
+Epoch 5/100: Accuracy = 95.32250123092074, Loss = 0.0
+Epoch 5/100: Accuracy = 94.69026548672566, Loss = 0.25994012446608394
+Epoch 6/100: Accuracy = 95.10093549975382, Loss = 0.0
+Epoch 6/100: Accuracy = 94.91150442477876, Loss = 0.17773826932534575
+Epoch 7/100: Accuracy = 96.08567208271788, Loss = 0.0
+Epoch 7/100: Accuracy = 95.35398230088495, Loss = 0.14365738478954881
+Epoch 8/100: Accuracy = 96.89807976366322, Loss = 0.0
+Epoch 8/100: Accuracy = 96.46017699115043, Loss = 0.10479204129660502
+Epoch 9/100: Accuracy = 97.39044805514526, Loss = 0.0
+Epoch 9/100: Accuracy = 95.79646017699115, Loss = 0.1274715484760236
+Epoch 10/100: Accuracy = 97.80896110290497, Loss = 0.0
+Epoch 10/100: Accuracy = 95.13274336283186, Loss = 0.1747097937623039
+Epoch 11/100: Accuracy = 96.72575086164451, Loss = 0.0
+Epoch 11/100: Accuracy = 93.58407079646017, Loss = 0.22173964057583362
+Epoch 12/100: Accuracy = 98.03052683407188, Loss = 0.0
+Epoch 12/100: Accuracy = 97.34513274336283, Loss = 0.08247062575537711
+Epoch 13/100: Accuracy = 98.35056622353521, Loss = 0.0
+Epoch 13/100: Accuracy = 97.34513274336283, Loss = 0.1065164208303031
+Epoch 14/100: Accuracy = 98.57213195470212, Loss = 0.0
+Epoch 14/100: Accuracy = 97.34513274336283, Loss = 0.09311023382178973
+Epoch 15/100: Accuracy = 97.98129000492368, Loss = 0.0
+Epoch 15/100: Accuracy = 97.56637168141593, Loss = 0.0802022285934072
+Epoch 16/100: Accuracy = 98.62136878385031, Loss = 0.0
+Epoch 16/100: Accuracy = 95.57522123893806, Loss = 0.11992209140316845
+Epoch 17/100: Accuracy = 98.2767109798129, Loss = 0.0
+Epoch 17/100: Accuracy = 98.00884955752213, Loss = 0.07614506346726557
+Epoch 18/100: Accuracy = 99.21221073362875, Loss = 0.0
+Epoch 18/100: Accuracy = 97.78761061946902, Loss = 0.0814595299307257
+Epoch 19/100: Accuracy = 98.89217134416543, Loss = 0.0
+Epoch 19/100: Accuracy = 97.34513274336283, Loss = 0.08476212277309969
+Epoch 20/100: Accuracy = 98.89217134416543, Loss = 0.0
+Epoch 20/100: Accuracy = 98.00884955752213, Loss = 0.06813039390544873
+Epoch 21/100: Accuracy = 99.21221073362875, Loss = 0.0
+Epoch 21/100: Accuracy = 98.00884955752213, Loss = 0.07964155115951144
+Epoch 22/100: Accuracy = 99.18759231905466, Loss = 0.0
+Epoch 22/100: Accuracy = 98.45132743362832, Loss = 0.05890225918028591
+Epoch 23/100: Accuracy = 99.40915805022156, Loss = 0.0
+Epoch 23/100: Accuracy = 98.23008849557522, Loss = 0.07482546356914099
+Epoch 24/100: Accuracy = 99.21221073362875, Loss = 0.0
+Epoch 24/100: Accuracy = 98.00884955752213, Loss = 0.07297906551684719
+Epoch 25/100: Accuracy = 99.18759231905466, Loss = 0.0
+Epoch 25/100: Accuracy = 98.67256637168141, Loss = 0.054757849617033116
+Epoch 26/100: Accuracy = 99.40915805022156, Loss = 0.0
+Epoch 26/100: Accuracy = 98.23008849557522, Loss = 0.0662770012186229
+Epoch 27/100: Accuracy = 99.48301329394387, Loss = 0.0
+Epoch 27/100: Accuracy = 98.67256637168141, Loss = 0.06679469146092742
+Epoch 28/100: Accuracy = 99.40915805022156, Loss = 0.0
+Epoch 28/100: Accuracy = 98.67256637168141, Loss = 0.06687687264275155
+Epoch 29/100: Accuracy = 99.43377646479567, Loss = 0.0
+Epoch 29/100: Accuracy = 98.23008849557522, Loss = 0.06869762375026767
+Epoch 30/100: Accuracy = 99.77843426883308, Loss = 0.0
+Epoch 30/100: Accuracy = 98.00884955752213, Loss = 0.07497806407900498
+Early stopping
+[DEBUG] Starting analytic re-alignment
+[DEBUG] Initialized Acc_tasks matrix for 5 tasks
+
+ ======== Evaluate on valid set ========
+Task 0: Accuracy == 97.12389380530973, Test CE Loss == 0.33719450286646707 ;
+
+ ======== Evaluate on test set ========
+Task 0: Accuracy == 97.01195219123507, Test CE Loss == 0.34391803640174273 ;
+
+--> Task 1: 2 classes in total
+[DEBUG] Incremental task 1: analytic classifier updated
+
+ ======== Evaluate on valid set ========
+Task 0: Accuracy == 58.849557522123895, Test CE Loss == 1.120057861172496 ;
+Task 1: Accuracy == 73.89380530973452, Test CE Loss == 1.015624690494325 ;
+
+ ======== Evaluate on test set ========
+Task 0: Accuracy == 58.432934926958836, Test CE Loss == 1.0869652838111687 ;
+Task 1: Accuracy == 69.9468085106383, Test CE Loss == 1.0502227721163162 ;
+
+--> Task 2: 2 classes in total
+[DEBUG] Incremental task 2: analytic classifier updated
+
+ ======== Evaluate on valid set ========
+Task 0: Accuracy == 50.66371681415929, Test CE Loss == 1.4793535393322246 ;
+Task 1: Accuracy == 58.4070796460177, Test CE Loss == 1.4925632905515878 ;
+Task 2: Accuracy == 62.38938053097345, Test CE Loss == 1.4260157393226074 ;
+
+ ======== Evaluate on test set ========
+Task 0: Accuracy == 49.00398406374502, Test CE Loss == 1.4653686009629088 ;
+Task 1: Accuracy == 55.71808510638297, Test CE Loss == 1.5057277737971144 ;
+Task 2: Accuracy == 65.55851063829788, Test CE Loss == 1.4255528065219665 ;
+
+--> Task 3: 2 classes in total
+[DEBUG] Incremental task 3: analytic classifier updated
+
+ ======== Evaluate on valid set ========
+Task 0: Accuracy == 42.256637168141594, Test CE Loss == 1.765039202350023 ;
+Task 1: Accuracy == 51.76991150442478, Test CE Loss == 1.785565719062873 ;
+Task 2: Accuracy == 55.088495575221245, Test CE Loss == 1.7376221611495937 ;
+Task 3: Accuracy == 61.283185840707965, Test CE Loss == 1.6338901492419649 ;
+
+ ======== Evaluate on test set ========
+Task 0: Accuracy == 44.8871181938911, Test CE Loss == 1.7239274884110847 ;
+Task 1: Accuracy == 47.340425531914896, Test CE Loss == 1.8028664462648534 ;
+Task 2: Accuracy == 57.91223404255319, Test CE Loss == 1.7289778091116945 ;
+Task 3: Accuracy == 63.18936877076412, Test CE Loss == 1.6514808775125598 ;
+
+--> Task 4: 2 classes in total
+[DEBUG] Incremental task 4: analytic classifier updated
+
+ ======== Evaluate on valid set ========
+Task 0: Accuracy == 41.8141592920354, Test CE Loss == 1.9469105929513733 ;
+Task 1: Accuracy == 44.02654867256637, Test CE Loss == 2.051232721392582 ;
+Task 2: Accuracy == 52.21238938053098, Test CE Loss == 1.9678906811029844 ;
+Task 3: Accuracy == 56.63716814159292, Test CE Loss == 1.930193737847592 ;
+Task 4: Accuracy == 61.94690265486725, Test CE Loss == 1.893211433836901 ;
+Accuracy matrix of all tasks:
+[[97.12  0.    0.    0.    0.  ]
+ [58.85 73.89  0.    0.    0.  ]
+ [50.66 58.41 62.39  0.    0.  ]
+ [42.26 51.77 55.09 61.28  0.  ]
+ [41.81 44.03 52.21 56.64 61.95]]
+
+ ======== Evaluate on test set ========
+Task 0: Accuracy == 42.89508632138114, Test CE Loss == 1.9237444737884846 ;
+Task 1: Accuracy == 39.494680851063826, Test CE Loss == 2.0548953319051777 ;
+Task 2: Accuracy == 53.125, Test CE Loss == 1.9826402965995555 ;
+Task 3: Accuracy == 56.345514950166105, Test CE Loss == 1.9263255031756155 ;
+Task 4: Accuracy == 60.756972111553786, Test CE Loss == 1.8920688567132289 ;
+Accuracy matrix of all tasks:
+[[97.01  0.    0.    0.    0.  ]
+ [58.43 69.95  0.    0.    0.  ]
+ [49.   55.72 65.56  0.    0.  ]
+ [44.89 47.34 57.91 63.19  0.  ]
+ [42.9  39.49 53.12 56.35 60.76]]
+
+ Finish Run 0: total 783.666708946228 sec
+
+ ######## Run 1, cls_order :[1, 4, 9, 10, 5, 13, 15, 0, 8, 6, 12, 7, 3, 14, 2, 11] ########
+namespace(data='grabmyo', encoder='CNN', agent='DSAL', norm='LN', Kphase=False, onei=False, base_ratio=0.5, base_train=True, earlystop=True, Adam=False, LinearProbe=2, BufferLinearProbe=False, scenario='class', runs=5, runs_val=2, seed=1234, verbose=True, path_prefix='/home/liujiali/Documents/gitLib/N-StationaryCIL/result/tune_and_exp', fix_order=False, reuse_best=False, tsne=False, tsne_g=False, cf_matrix=True, epochs=100, tune=False, ablation=False, teacher_eval=False, er_mode='task', buffer_tracker=False, early_stop=True, patience=5, input_norm='LN', mem_budget=0.05, head='Linear', criterion='CE', ncm_classifier=False, er_sub_type='balanced', en_ray=False, device='cuda', exp_path='/home/liujiali/Documents/gitLib/N-StationaryCIL/result/tune_and_exp/CNN_grabmyo/DSAL_LN_Mar-10-12-25-07', run_id=1, feature_dim=128, n_layers=4, dropout=0.3, buffer_size=8192, gamma=0.1, separate_decay=True, label_smoothing=0, momentum=0.9, compensation_ratio=1, gamma_comp=0.001, lr=0.001, lradj='TST', batch_size=64, weight_decay=0, stream_split='exp')
+Create exp stream : 5 tasks,  classes order [15, 0, 8, 6, 12, 7, 3, 14, 2, 11] 
+Input shape (L, D): (128, 28)
+Training set size: 20314; Val set size: 2260; Test set size: 7526
+
+--> Task 0: 2 classes in total
+[DEBUG] Base task: training backbone with BP
+Epoch 1/100: Accuracy = 54.874446085672076, Loss = 0.0
+Epoch 1/100: Accuracy = 57.52212389380531, Loss = 0.8037618733942509
+Epoch 2/100: Accuracy = 58.88724766125062, Loss = 0.0
+Epoch 2/100: Accuracy = 64.15929203539822, Loss = 0.6024359352886677
+Epoch 3/100: Accuracy = 62.60462826193993, Loss = 0.0
+Epoch 3/100: Accuracy = 61.504424778761056, Loss = 0.6615359112620354
+Epoch 4/100: Accuracy = 62.58000984736582, Loss = 0.0
+Epoch 4/100: Accuracy = 61.283185840707965, Loss = 0.699581902474165
+Epoch 5/100: Accuracy = 66.76514032496307, Loss = 0.0
+Epoch 5/100: Accuracy = 67.69911504424779, Loss = 0.597715612500906
+Epoch 6/100: Accuracy = 68.78385032003939, Loss = 0.0
+Epoch 6/100: Accuracy = 65.929203539823, Loss = 0.608473002910614
+Epoch 7/100: Accuracy = 69.1285081240768, Loss = 0.0
+Epoch 7/100: Accuracy = 69.69026548672566, Loss = 0.5619769021868706
+Epoch 8/100: Accuracy = 70.5809945839488, Loss = 0.0
+Epoch 8/100: Accuracy = 68.14159292035397, Loss = 0.6371008493006229
+Epoch 9/100: Accuracy = 72.4519940915805, Loss = 0.0
+Epoch 9/100: Accuracy = 72.34513274336283, Loss = 0.5837816335260868
+Epoch 10/100: Accuracy = 73.14130969965534, Loss = 0.0
+Epoch 10/100: Accuracy = 73.67256637168141, Loss = 0.5533959232270718
+Epoch 11/100: Accuracy = 74.273756770064, Loss = 0.0
+Epoch 11/100: Accuracy = 70.13274336283186, Loss = 0.6503458321094513
+Epoch 12/100: Accuracy = 76.02166420482521, Loss = 0.0
+Epoch 12/100: Accuracy = 74.5575221238938, Loss = 0.5482111424207687
+Epoch 13/100: Accuracy = 76.63712456917776, Loss = 0.0
+Epoch 13/100: Accuracy = 73.67256637168141, Loss = 0.5286280289292336
+Epoch 14/100: Accuracy = 78.01575578532743, Loss = 0.0
+Epoch 14/100: Accuracy = 75.22123893805309, Loss = 0.6046673767268658
+Epoch 15/100: Accuracy = 79.86213687838503, Loss = 0.0
+Epoch 15/100: Accuracy = 77.65486725663717, Loss = 0.5243152715265751
+Epoch 16/100: Accuracy = 79.5174790743476, Loss = 0.0
+Epoch 16/100: Accuracy = 73.00884955752213, Loss = 0.6185535825788975
+Epoch 17/100: Accuracy = 81.51157065484983, Loss = 0.0
+Epoch 17/100: Accuracy = 80.30973451327434, Loss = 0.4900537468492985
+Epoch 18/100: Accuracy = 81.56080748399803, Loss = 0.0
+Epoch 18/100: Accuracy = 74.77876106194691, Loss = 0.6312553323805332
+Epoch 19/100: Accuracy = 82.6686361398326, Loss = 0.0
+Epoch 19/100: Accuracy = 76.54867256637168, Loss = 0.5397284179925919
+Epoch 20/100: Accuracy = 83.70260955194485, Loss = 0.0
+Epoch 20/100: Accuracy = 78.76106194690266, Loss = 0.5247148983180523
+Epoch 21/100: Accuracy = 83.33333333333334, Loss = 0.0
+Epoch 21/100: Accuracy = 80.53097345132744, Loss = 0.495687548071146
+Epoch 22/100: Accuracy = 83.92417528311177, Loss = 0.0
+Epoch 22/100: Accuracy = 78.31858407079646, Loss = 0.550722774118185
+Early stopping
+[DEBUG] Starting analytic re-alignment
+[DEBUG] Initialized Acc_tasks matrix for 5 tasks
+
+ ======== Evaluate on valid set ========
+Task 0: Accuracy == 76.54867256637168, Test CE Loss == 0.5181191157579484 ;
+
+ ======== Evaluate on test set ========
+Task 0: Accuracy == 73.57237715803453, Test CE Loss == 0.553731595703037 ;
+
+--> Task 1: 2 classes in total
+[DEBUG] Incremental task 1: analytic classifier updated
+
+ ======== Evaluate on valid set ========
+Task 0: Accuracy == 55.088495575221245, Test CE Loss == 1.1545754246609023 ;
+Task 1: Accuracy == 63.93805309734514, Test CE Loss == 1.0792376697043196 ;
+
+ ======== Evaluate on test set ========
+Task 0: Accuracy == 57.30411686586986, Test CE Loss == 1.1351277146530518 ;
+Task 1: Accuracy == 61.702127659574465, Test CE Loss == 1.120090415684332 ;
+
+--> Task 2: 2 classes in total
+[DEBUG] Incremental task 2: analytic classifier updated
+
+ ======== Evaluate on valid set ========
+Task 0: Accuracy == 54.20353982300885, Test CE Loss == 1.4839530935149399 ;
+Task 1: Accuracy == 51.32743362831859, Test CE Loss == 1.4628179261598409 ;
+Task 2: Accuracy == 62.38938053097345, Test CE Loss == 1.3534766828146547 ;
+
+ ======== Evaluate on test set ========
+Task 0: Accuracy == 54.31606905710491, Test CE Loss == 1.4556761396985023 ;
+Task 1: Accuracy == 56.51595744680851, Test CE Loss == 1.447531905696607 ;
+Task 2: Accuracy == 63.28021248339974, Test CE Loss == 1.3907910333837827 ;
+
+--> Task 3: 2 classes in total
+[DEBUG] Incremental task 3: analytic classifier updated
+
+ ======== Evaluate on valid set ========
+Task 0: Accuracy == 54.20353982300885, Test CE Loss == 1.745898676532093 ;
+Task 1: Accuracy == 49.557522123893804, Test CE Loss == 1.7463223552505385 ;
+Task 2: Accuracy == 58.849557522123895, Test CE Loss == 1.6717101871224491 ;
+Task 3: Accuracy == 65.7079646017699, Test CE Loss == 1.6616406915517707 ;
+
+ ======== Evaluate on test set ========
+Task 0: Accuracy == 53.98406374501992, Test CE Loss == 1.7211924497232138 ;
+Task 1: Accuracy == 50.99734042553191, Test CE Loss == 1.7389731991987043 ;
+Task 2: Accuracy == 59.29614873837982, Test CE Loss == 1.6886579330988258 ;
+Task 3: Accuracy == 64.91694352159469, Test CE Loss == 1.6409313417953266 ;
+
+--> Task 4: 2 classes in total
+[DEBUG] Incremental task 4: analytic classifier updated
+
+ ======== Evaluate on valid set ========
+Task 0: Accuracy == 51.10619469026548, Test CE Loss == 1.9711020206013374 ;
+Task 1: Accuracy == 44.690265486725664, Test CE Loss == 2.0131247604089975 ;
+Task 2: Accuracy == 55.97345132743363, Test CE Loss == 1.9265032886540434 ;
+Task 3: Accuracy == 62.38938053097345, Test CE Loss == 1.9017230766905981 ;
+Task 4: Accuracy == 65.7079646017699, Test CE Loss == 1.8397600742803066 ;
+Accuracy matrix of all tasks:
+[[76.55  0.    0.    0.    0.  ]
+ [55.09 63.94  0.    0.    0.  ]
+ [54.2  51.33 62.39  0.    0.  ]
+ [54.2  49.56 58.85 65.71  0.  ]
+ [51.11 44.69 55.97 62.39 65.71]]
+
+ ======== Evaluate on test set ========
+Task 0: Accuracy == 54.11686586985391, Test CE Loss == 1.9480596962232073 ;
+Task 1: Accuracy == 47.340425531914896, Test CE Loss == 1.99733172417898 ;
+Task 2: Accuracy == 56.440903054448874, Test CE Loss == 1.9301624741514005 ;
+Task 3: Accuracy == 62.52491694352159, Test CE Loss == 1.8777269675013122 ;
+Task 4: Accuracy == 66.64451827242524, Test CE Loss == 1.82596192421922 ;
+Accuracy matrix of all tasks:
+[[73.57  0.    0.    0.    0.  ]
+ [57.3  61.7   0.    0.    0.  ]
+ [54.32 56.52 63.28  0.    0.  ]
+ [53.98 51.   59.3  64.92  0.  ]
+ [54.12 47.34 56.44 62.52 66.64]]
+
+ Finish Run 1: total 769.2432787418365 sec
+
+ ######## Run 2, cls_order :[5, 0, 2, 10, 15, 6, 14, 4, 7, 13, 8, 9, 12, 1, 11, 3] ########
+namespace(data='grabmyo', encoder='CNN', agent='DSAL', norm='LN', Kphase=False, onei=False, base_ratio=0.5, base_train=True, earlystop=True, Adam=False, LinearProbe=2, BufferLinearProbe=False, scenario='class', runs=5, runs_val=2, seed=1234, verbose=True, path_prefix='/home/liujiali/Documents/gitLib/N-StationaryCIL/result/tune_and_exp', fix_order=False, reuse_best=False, tsne=False, tsne_g=False, cf_matrix=True, epochs=100, tune=False, ablation=False, teacher_eval=False, er_mode='task', buffer_tracker=False, early_stop=True, patience=5, input_norm='LN', mem_budget=0.05, head='Linear', criterion='CE', ncm_classifier=False, er_sub_type='balanced', en_ray=False, device='cuda', exp_path='/home/liujiali/Documents/gitLib/N-StationaryCIL/result/tune_and_exp/CNN_grabmyo/DSAL_LN_Mar-10-12-25-07', run_id=2, feature_dim=128, n_layers=4, dropout=0.3, buffer_size=8192, gamma=0.1, separate_decay=True, label_smoothing=0, momentum=0.9, compensation_ratio=1, gamma_comp=0.001, lr=0.001, lradj='TST', batch_size=64, weight_decay=0, stream_split='exp')
+Create exp stream : 5 tasks,  classes order [14, 4, 7, 13, 8, 9, 12, 1, 11, 3] 
+Input shape (L, D): (128, 28)
+Training set size: 20316; Val set size: 2260; Test set size: 7524
+
+--> Task 0: 2 classes in total
+[DEBUG] Base task: training backbone with BP
+Epoch 1/100: Accuracy = 68.62696850393701, Loss = 0.0
+Epoch 1/100: Accuracy = 80.53097345132744, Loss = 0.47230741009116173
+Epoch 2/100: Accuracy = 75.17224409448819, Loss = 0.0
+Epoch 2/100: Accuracy = 77.87610619469027, Loss = 0.5102540589869022
+Epoch 3/100: Accuracy = 78.93700787401575, Loss = 0.0
+Epoch 3/100: Accuracy = 81.63716814159292, Loss = 0.4805366713553667
+Epoch 4/100: Accuracy = 83.24311023622047, Loss = 0.0
+Epoch 4/100: Accuracy = 85.17699115044249, Loss = 0.35126522183418274
+Epoch 5/100: Accuracy = 83.53838582677166, Loss = 0.0
+Epoch 5/100: Accuracy = 87.38938053097345, Loss = 0.30448839254677296
+Epoch 6/100: Accuracy = 87.35236220472441, Loss = 0.0
+Epoch 6/100: Accuracy = 89.38053097345133, Loss = 0.27821956807747483
+Epoch 7/100: Accuracy = 88.23818897637796, Loss = 0.0
+Epoch 7/100: Accuracy = 90.7079646017699, Loss = 0.22797759156674147
+Epoch 8/100: Accuracy = 89.88681102362204, Loss = 0.0
+Epoch 8/100: Accuracy = 90.2654867256637, Loss = 0.25604195473715663
+Epoch 9/100: Accuracy = 91.04330708661418, Loss = 0.0
+Epoch 9/100: Accuracy = 92.92035398230088, Loss = 0.20048157265409827
+Epoch 10/100: Accuracy = 92.32283464566929, Loss = 0.0
+Epoch 10/100: Accuracy = 94.46902654867256, Loss = 0.19026690488681197
+Epoch 11/100: Accuracy = 92.2982283464567, Loss = 0.0
+Epoch 11/100: Accuracy = 93.80530973451327, Loss = 0.16944891726598144
+Epoch 12/100: Accuracy = 93.11023622047244, Loss = 0.0
+Epoch 12/100: Accuracy = 91.5929203539823, Loss = 0.1963280881755054
+Epoch 13/100: Accuracy = 93.38090551181102, Loss = 0.0
+Epoch 13/100: Accuracy = 94.02654867256636, Loss = 0.18955623405054212
+Epoch 14/100: Accuracy = 93.87303149606299, Loss = 0.0
+Epoch 14/100: Accuracy = 90.2654867256637, Loss = 0.25591443432495
+Epoch 15/100: Accuracy = 93.6515748031496, Loss = 0.0
+Epoch 15/100: Accuracy = 94.02654867256636, Loss = 0.1933719797525555
+Epoch 16/100: Accuracy = 95.3001968503937, Loss = 0.0
+Epoch 16/100: Accuracy = 93.80530973451327, Loss = 0.16659829439595342
+Epoch 17/100: Accuracy = 95.3494094488189, Loss = 0.0
+Epoch 17/100: Accuracy = 93.14159292035397, Loss = 0.17363601457327604
+Epoch 18/100: Accuracy = 95.2755905511811, Loss = 0.0
+Epoch 18/100: Accuracy = 94.24778761061947, Loss = 0.16797310183756053
+Epoch 19/100: Accuracy = 94.73425196850394, Loss = 0.0
+Epoch 19/100: Accuracy = 93.14159292035397, Loss = 0.1734088738448918
+Epoch 20/100: Accuracy = 96.28444881889764, Loss = 0.0
+Epoch 20/100: Accuracy = 93.14159292035397, Loss = 0.23534767521778122
+Epoch 21/100: Accuracy = 95.79232283464567, Loss = 0.0
+Epoch 21/100: Accuracy = 93.80530973451327, Loss = 0.14797448291210458
+Epoch 22/100: Accuracy = 96.16141732283464, Loss = 0.0
+Epoch 22/100: Accuracy = 94.24778761061947, Loss = 0.16655534360324964
+Epoch 23/100: Accuracy = 96.08759842519686, Loss = 0.0
+Epoch 23/100: Accuracy = 92.47787610619469, Loss = 0.21066099993186072
+Epoch 24/100: Accuracy = 96.8011811023622, Loss = 0.0
+Epoch 24/100: Accuracy = 92.2566371681416, Loss = 0.2197688325541094
+Epoch 25/100: Accuracy = 97.02263779527559, Loss = 0.0
+Epoch 25/100: Accuracy = 94.02654867256636, Loss = 0.1816839233506471
+Epoch 26/100: Accuracy = 97.14566929133859, Loss = 0.0
+Epoch 26/100: Accuracy = 92.03539823008849, Loss = 0.28891980872140266
+Early stopping
+[DEBUG] Starting analytic re-alignment
+[DEBUG] Initialized Acc_tasks matrix for 5 tasks
+
+ ======== Evaluate on valid set ========
+Task 0: Accuracy == 88.27433628318585, Test CE Loss == 0.43359600470670856 ;
+
+ ======== Evaluate on test set ========
+Task 0: Accuracy == 89.02925531914893, Test CE Loss == 0.41468876693472817 ;
+
+--> Task 1: 2 classes in total
+[DEBUG] Incremental task 1: analytic classifier updated
+
+ ======== Evaluate on valid set ========
+Task 0: Accuracy == 61.94690265486725, Test CE Loss == 1.1057832186104153 ;
+Task 1: Accuracy == 69.02654867256636, Test CE Loss == 1.037651192204029 ;
+
+ ======== Evaluate on test set ========
+Task 0: Accuracy == 64.62765957446808, Test CE Loss == 1.0465096078505083 ;
+Task 1: Accuracy == 72.09302325581395, Test CE Loss == 1.0080836943422125 ;
+
+--> Task 2: 2 classes in total
+[DEBUG] Incremental task 2: analytic classifier updated
+
+ ======== Evaluate on valid set ========
+Task 0: Accuracy == 53.53982300884957, Test CE Loss == 1.488461488655368 ;
+Task 1: Accuracy == 60.84070796460177, Test CE Loss == 1.3974167275234337 ;
+Task 2: Accuracy == 64.15929203539822, Test CE Loss == 1.4554909277129457 ;
+
+ ======== Evaluate on test set ========
+Task 0: Accuracy == 55.11968085106383, Test CE Loss == 1.4495790076298232 ;
+Task 1: Accuracy == 65.71428571428571, Test CE Loss == 1.3786107259379712 ;
+Task 2: Accuracy == 62.30053191489362, Test CE Loss == 1.4042124851708204 ;
+
+--> Task 3: 2 classes in total
+[DEBUG] Incremental task 3: analytic classifier updated
+
+ ======== Evaluate on valid set ========
+Task 0: Accuracy == 45.79646017699115, Test CE Loss == 1.7832751420235275 ;
+Task 1: Accuracy == 53.76106194690266, Test CE Loss == 1.7103827518120827 ;
+Task 2: Accuracy == 61.504424778761056, Test CE Loss == 1.7297531600850766 ;
+Task 3: Accuracy == 59.51327433628318, Test CE Loss == 1.6989091556537073 ;
+
+ ======== Evaluate on test set ========
+Task 0: Accuracy == 49.46808510638298, Test CE Loss == 1.7384429097043739 ;
+Task 1: Accuracy == 57.674418604651166, Test CE Loss == 1.6957184416527022 ;
+Task 2: Accuracy == 55.053191489361694, Test CE Loss == 1.706863582876606 ;
+Task 3: Accuracy == 59.8671096345515, Test CE Loss == 1.7004251911137362 ;
+
+--> Task 4: 2 classes in total
+[DEBUG] Incremental task 4: analytic classifier updated
+
+ ======== Evaluate on valid set ========
+Task 0: Accuracy == 44.24778761061947, Test CE Loss == 1.983795424872858 ;
+Task 1: Accuracy == 53.76106194690266, Test CE Loss == 1.9453826261906484 ;
+Task 2: Accuracy == 59.51327433628318, Test CE Loss == 1.9230349256087989 ;
+Task 3: Accuracy == 58.4070796460177, Test CE Loss == 1.943702353627237 ;
+Task 4: Accuracy == 65.2654867256637, Test CE Loss == 1.8547548208990332 ;
+Accuracy matrix of all tasks:
+[[88.27  0.    0.    0.    0.  ]
+ [61.95 69.03  0.    0.    0.  ]
+ [53.54 60.84 64.16  0.    0.  ]
+ [45.8  53.76 61.5  59.51  0.  ]
+ [44.25 53.76 59.51 58.41 65.27]]
+
+ ======== Evaluate on test set ========
+Task 0: Accuracy == 48.53723404255319, Test CE Loss == 1.959305734517088 ;
+Task 1: Accuracy == 54.285714285714285, Test CE Loss == 1.9400345284376628 ;
+Task 2: Accuracy == 52.659574468085104, Test CE Loss == 1.9459597659807013 ;
+Task 3: Accuracy == 55.68106312292359, Test CE Loss == 1.9640468355897696 ;
+Task 4: Accuracy == 65.5378486055777, Test CE Loss == 1.8463550789535674 ;
+Accuracy matrix of all tasks:
+[[89.03  0.    0.    0.    0.  ]
+ [64.63 72.09  0.    0.    0.  ]
+ [55.12 65.71 62.3   0.    0.  ]
+ [49.47 57.67 55.05 59.87  0.  ]
+ [48.54 54.29 52.66 55.68 65.54]]
+
+ Finish Run 2: total 776.8748252391815 sec
+
+ ######## Run 3, cls_order :[8, 5, 3, 6, 12, 15, 10, 1, 0, 13, 14, 2, 4, 9, 7, 11] ########
+namespace(data='grabmyo', encoder='CNN', agent='DSAL', norm='LN', Kphase=False, onei=False, base_ratio=0.5, base_train=True, earlystop=True, Adam=False, LinearProbe=2, BufferLinearProbe=False, scenario='class', runs=5, runs_val=2, seed=1234, verbose=True, path_prefix='/home/liujiali/Documents/gitLib/N-StationaryCIL/result/tune_and_exp', fix_order=False, reuse_best=False, tsne=False, tsne_g=False, cf_matrix=True, epochs=100, tune=False, ablation=False, teacher_eval=False, er_mode='task', buffer_tracker=False, early_stop=True, patience=5, input_norm='LN', mem_budget=0.05, head='Linear', criterion='CE', ncm_classifier=False, er_sub_type='balanced', en_ray=False, device='cuda', exp_path='/home/liujiali/Documents/gitLib/N-StationaryCIL/result/tune_and_exp/CNN_grabmyo/DSAL_LN_Mar-10-12-25-07', run_id=3, feature_dim=128, n_layers=4, dropout=0.3, buffer_size=8192, gamma=0.1, separate_decay=True, label_smoothing=0, momentum=0.9, compensation_ratio=1, gamma_comp=0.001, lr=0.001, lradj='TST', batch_size=64, weight_decay=0, stream_split='exp')
+Create exp stream : 5 tasks,  classes order [10, 1, 0, 13, 14, 2, 4, 9, 7, 11] 
+Input shape (L, D): (128, 28)
+Training set size: 20316; Val set size: 2260; Test set size: 7524
+
+--> Task 0: 2 classes in total
+[DEBUG] Base task: training backbone with BP
+Epoch 1/100: Accuracy = 71.25276888998278, Loss = 0.0
+Epoch 1/100: Accuracy = 78.09734513274337, Loss = 0.7235344871878624
+Epoch 2/100: Accuracy = 83.75584543440807, Loss = 0.0
+Epoch 2/100: Accuracy = 88.27433628318585, Loss = 0.33059339225292206
+Epoch 3/100: Accuracy = 90.03199606202314, Loss = 0.0
+Epoch 3/100: Accuracy = 91.8141592920354, Loss = 0.18533883104100823
+Epoch 4/100: Accuracy = 92.02559684961851, Loss = 0.0
+Epoch 4/100: Accuracy = 94.02654867256636, Loss = 0.15475969295948744
+Epoch 5/100: Accuracy = 93.6500123061777, Loss = 0.0
+Epoch 5/100: Accuracy = 94.24778761061947, Loss = 0.1460352223366499
+Epoch 6/100: Accuracy = 94.01919763721388, Loss = 0.0
+Epoch 6/100: Accuracy = 94.02654867256636, Loss = 0.16876804223284125
+Epoch 7/100: Accuracy = 95.52055131676101, Loss = 0.0
+Epoch 7/100: Accuracy = 93.14159292035397, Loss = 0.18317486392334104
+Epoch 8/100: Accuracy = 95.74206251538271, Loss = 0.0
+Epoch 8/100: Accuracy = 92.92035398230088, Loss = 0.25964643570478074
+Epoch 9/100: Accuracy = 95.84051193699237, Loss = 0.0
+Epoch 9/100: Accuracy = 94.02654867256636, Loss = 0.19791288813576102
+Epoch 10/100: Accuracy = 96.20969726802855, Loss = 0.0
+Epoch 10/100: Accuracy = 94.69026548672566, Loss = 0.11465672944905236
+Epoch 11/100: Accuracy = 96.7265567314792, Loss = 0.0
+Epoch 11/100: Accuracy = 94.24778761061947, Loss = 0.1321172381285578
+Epoch 12/100: Accuracy = 97.34186561653951, Loss = 0.0
+Epoch 12/100: Accuracy = 96.01769911504425, Loss = 0.10277445022074971
+Epoch 13/100: Accuracy = 97.36647797194192, Loss = 0.0
+Epoch 13/100: Accuracy = 96.01769911504425, Loss = 0.11330460081808269
+Epoch 14/100: Accuracy = 98.05562392320945, Loss = 0.0
+Epoch 14/100: Accuracy = 95.57522123893806, Loss = 0.11508302268339321
+Epoch 15/100: Accuracy = 97.71105094757569, Loss = 0.0
+Epoch 15/100: Accuracy = 96.90265486725663, Loss = 0.07735844806302339
+Epoch 16/100: Accuracy = 98.49864632045286, Loss = 0.0
+Epoch 16/100: Accuracy = 97.12389380530973, Loss = 0.06709367944858968
+Epoch 17/100: Accuracy = 98.37558454344081, Loss = 0.0
+Epoch 17/100: Accuracy = 96.46017699115043, Loss = 0.0831052451976575
+Epoch 18/100: Accuracy = 98.49864632045286, Loss = 0.0
+Epoch 18/100: Accuracy = 97.78761061946902, Loss = 0.06272664607968181
+Epoch 19/100: Accuracy = 98.00639921240463, Loss = 0.0
+Epoch 19/100: Accuracy = 97.12389380530973, Loss = 0.06414043784752721
+Epoch 20/100: Accuracy = 98.86783165148904, Loss = 0.0
+Epoch 20/100: Accuracy = 96.68141592920354, Loss = 0.07060999202076346
+Epoch 21/100: Accuracy = 99.13856756091558, Loss = 0.0
+Epoch 21/100: Accuracy = 97.34513274336283, Loss = 0.06765901891048998
+Epoch 22/100: Accuracy = 98.7693822298794, Loss = 0.0
+Epoch 22/100: Accuracy = 97.34513274336283, Loss = 0.07859743566950783
+Epoch 23/100: Accuracy = 98.91705636229388, Loss = 0.0
+Epoch 23/100: Accuracy = 96.68141592920354, Loss = 0.1151684233409469
+Early stopping
+[DEBUG] Starting analytic re-alignment
+[DEBUG] Initialized Acc_tasks matrix for 5 tasks
+
+ ======== Evaluate on valid set ========
+Task 0: Accuracy == 98.67256637168141, Test CE Loss == 0.33295067531368594 ;
+
+ ======== Evaluate on test set ========
+Task 0: Accuracy == 97.87375415282392, Test CE Loss == 0.33634108138761504 ;
+
+--> Task 1: 2 classes in total
+[DEBUG] Incremental task 1: analytic classifier updated
+
+ ======== Evaluate on valid set ========
+Task 0: Accuracy == 75.4424778761062, Test CE Loss == 0.9458958723184306 ;
+Task 1: Accuracy == 74.11504424778761, Test CE Loss == 0.9953918497467782 ;
+
+ ======== Evaluate on test set ========
+Task 0: Accuracy == 71.76079734219269, Test CE Loss == 0.971806149076314 ;
+Task 1: Accuracy == 72.55813953488372, Test CE Loss == 0.9760645352495522 ;
+
+--> Task 2: 2 classes in total
+[DEBUG] Incremental task 2: analytic classifier updated
+
+ ======== Evaluate on valid set ========
+Task 0: Accuracy == 71.23893805309734, Test CE Loss == 1.2961034905427427 ;
+Task 1: Accuracy == 67.2566371681416, Test CE Loss == 1.347151829108742 ;
+Task 2: Accuracy == 65.48672566371681, Test CE Loss == 1.3746179956097173 ;
+
+ ======== Evaluate on test set ========
+Task 0: Accuracy == 67.24252491694352, Test CE Loss == 1.3457018641995413 ;
+Task 1: Accuracy == 67.24252491694352, Test CE Loss == 1.349079052036938 ;
+Task 2: Accuracy == 65.69148936170212, Test CE Loss == 1.3557005849825083 ;
+
+--> Task 3: 2 classes in total
+[DEBUG] Incremental task 3: analytic classifier updated
+
+ ======== Evaluate on valid set ========
+Task 0: Accuracy == 69.46902654867256, Test CE Loss == 1.5867421271117301 ;
+Task 1: Accuracy == 60.61946902654868, Test CE Loss == 1.6440826155742698 ;
+Task 2: Accuracy == 57.9646017699115, Test CE Loss == 1.6593121758218863 ;
+Task 3: Accuracy == 68.36283185840708, Test CE Loss == 1.6518778996130583 ;
+
+ ======== Evaluate on test set ========
+Task 0: Accuracy == 66.11295681063123, Test CE Loss == 1.6097799503089376 ;
+Task 1: Accuracy == 63.45514950166113, Test CE Loss == 1.6346451125360184 ;
+Task 2: Accuracy == 61.569148936170215, Test CE Loss == 1.6701102606830796 ;
+Task 3: Accuracy == 63.63031914893617, Test CE Loss == 1.646639535228984 ;
+
+--> Task 4: 2 classes in total
+[DEBUG] Incremental task 4: analytic classifier updated
+
+ ======== Evaluate on valid set ========
+Task 0: Accuracy == 66.5929203539823, Test CE Loss == 1.8122609702588663 ;
+Task 1: Accuracy == 60.39823008849557, Test CE Loss == 1.912133034277911 ;
+Task 2: Accuracy == 60.61946902654868, Test CE Loss == 1.912427871412083 ;
+Task 3: Accuracy == 65.2654867256637, Test CE Loss == 1.8962981767720681 ;
+Task 4: Accuracy == 74.33628318584071, Test CE Loss == 1.7457812376421447 ;
+Accuracy matrix of all tasks:
+[[98.67  0.    0.    0.    0.  ]
+ [75.44 74.12  0.    0.    0.  ]
+ [71.24 67.26 65.49  0.    0.  ]
+ [69.47 60.62 57.96 68.36  0.  ]
+ [66.59 60.4  60.62 65.27 74.34]]
+
+ ======== Evaluate on test set ========
+Task 0: Accuracy == 64.38538205980066, Test CE Loss == 1.8316974991337034 ;
+Task 1: Accuracy == 62.39202657807309, Test CE Loss == 1.8779553930552544 ;
+Task 2: Accuracy == 58.444148936170215, Test CE Loss == 1.9085635632938214 ;
+Task 3: Accuracy == 61.303191489361694, Test CE Loss == 1.88359633961757 ;
+Task 4: Accuracy == 74.43559096945552, Test CE Loss == 1.754944462245325 ;
+Accuracy matrix of all tasks:
+[[97.87  0.    0.    0.    0.  ]
+ [71.76 72.56  0.    0.    0.  ]
+ [67.24 67.24 65.69  0.    0.  ]
+ [66.11 63.46 61.57 63.63  0.  ]
+ [64.39 62.39 58.44 61.3  74.44]]
+
+ Finish Run 3: total 771.0498642921448 sec
+
+ ######## Run 4, cls_order :[7, 6, 0, 10, 15, 5, 1, 11, 9, 8, 12, 3, 2, 13, 14, 4] ########
+namespace(data='grabmyo', encoder='CNN', agent='DSAL', norm='LN', Kphase=False, onei=False, base_ratio=0.5, base_train=True, earlystop=True, Adam=False, LinearProbe=2, BufferLinearProbe=False, scenario='class', runs=5, runs_val=2, seed=1234, verbose=True, path_prefix='/home/liujiali/Documents/gitLib/N-StationaryCIL/result/tune_and_exp', fix_order=False, reuse_best=False, tsne=False, tsne_g=False, cf_matrix=True, epochs=100, tune=False, ablation=False, teacher_eval=False, er_mode='task', buffer_tracker=False, early_stop=True, patience=5, input_norm='LN', mem_budget=0.05, head='Linear', criterion='CE', ncm_classifier=False, er_sub_type='balanced', en_ray=False, device='cuda', exp_path='/home/liujiali/Documents/gitLib/N-StationaryCIL/result/tune_and_exp/CNN_grabmyo/DSAL_LN_Mar-10-12-25-07', run_id=4, feature_dim=128, n_layers=4, dropout=0.3, buffer_size=8192, gamma=0.1, separate_decay=True, label_smoothing=0, momentum=0.9, compensation_ratio=1, gamma_comp=0.001, lr=0.001, lradj='TST', batch_size=64, weight_decay=0, stream_split='exp')
+Create exp stream : 5 tasks,  classes order [1, 11, 9, 8, 12, 3, 2, 13, 14, 4] 
+Input shape (L, D): (128, 28)
+Training set size: 20317; Val set size: 2260; Test set size: 7523
+
+--> Task 0: 2 classes in total
+[DEBUG] Base task: training backbone with BP
+Epoch 1/100: Accuracy = 74.28008860447945, Loss = 0.0
+Epoch 1/100: Accuracy = 82.96460176991151, Loss = 0.32942364923655987
+Epoch 2/100: Accuracy = 84.93723849372385, Loss = 0.0
+Epoch 2/100: Accuracy = 87.83185840707965, Loss = 0.2748079770244658
+Epoch 3/100: Accuracy = 88.08761998523259, Loss = 0.0
+Epoch 3/100: Accuracy = 88.49557522123894, Loss = 0.26022535530501045
+Epoch 4/100: Accuracy = 90.27811961604726, Loss = 0.0
+Epoch 4/100: Accuracy = 90.2654867256637, Loss = 0.21576193417422473
+Epoch 5/100: Accuracy = 91.16416441053408, Loss = 0.0
+Epoch 5/100: Accuracy = 91.8141592920354, Loss = 0.20224503986537457
+Epoch 6/100: Accuracy = 92.88702928870293, Loss = 0.0
+Epoch 6/100: Accuracy = 92.69911504424779, Loss = 0.1847168798558414
+Epoch 7/100: Accuracy = 93.79768643859218, Loss = 0.0
+Epoch 7/100: Accuracy = 93.36283185840708, Loss = 0.18643668293952942
+Epoch 8/100: Accuracy = 93.72384937238493, Loss = 0.0
+Epoch 8/100: Accuracy = 91.1504424778761, Loss = 0.20023543667048216
+Epoch 9/100: Accuracy = 93.6500123061777, Loss = 0.0
+Epoch 9/100: Accuracy = 93.36283185840708, Loss = 0.20580967143177986
+Epoch 10/100: Accuracy = 94.38838296825006, Loss = 0.0
+Epoch 10/100: Accuracy = 93.14159292035397, Loss = 0.16585040697827935
+Epoch 11/100: Accuracy = 95.17597834112725, Loss = 0.0
+Epoch 11/100: Accuracy = 94.46902654867256, Loss = 0.15007710992358625
+Epoch 12/100: Accuracy = 95.42210189515137, Loss = 0.0
+Epoch 12/100: Accuracy = 94.69026548672566, Loss = 0.15286601241678
+Epoch 13/100: Accuracy = 96.48043317745508, Loss = 0.0
+Epoch 13/100: Accuracy = 93.58407079646017, Loss = 0.24671054258942604
+Epoch 14/100: Accuracy = 95.61900073837066, Loss = 0.0
+Epoch 14/100: Accuracy = 93.80530973451327, Loss = 0.15211886912584305
+Epoch 15/100: Accuracy = 96.99729264090573, Loss = 0.0
+Epoch 15/100: Accuracy = 94.91150442477876, Loss = 0.14711834909394383
+Epoch 16/100: Accuracy = 96.75116908688162, Loss = 0.0
+Epoch 16/100: Accuracy = 94.46902654867256, Loss = 0.14592081774026155
+Epoch 17/100: Accuracy = 97.21880383952744, Loss = 0.0
+Epoch 17/100: Accuracy = 95.79646017699115, Loss = 0.11459101038053632
+Epoch 18/100: Accuracy = 97.21880383952744, Loss = 0.0
+Epoch 18/100: Accuracy = 95.57522123893806, Loss = 0.12103850506537128
+Epoch 19/100: Accuracy = 96.92345557469851, Loss = 0.0
+Epoch 19/100: Accuracy = 95.57522123893806, Loss = 0.11140744481235743
+Epoch 20/100: Accuracy = 97.7356633029781, Loss = 0.0
+Epoch 20/100: Accuracy = 94.91150442477876, Loss = 0.13786545617040247
+Epoch 21/100: Accuracy = 97.63721388136844, Loss = 0.0
+Epoch 21/100: Accuracy = 96.23893805309734, Loss = 0.13610415626317263
+Epoch 22/100: Accuracy = 98.22791041102633, Loss = 0.0
+Epoch 22/100: Accuracy = 95.57522123893806, Loss = 0.12976598273962736
+Epoch 23/100: Accuracy = 98.40019689884322, Loss = 0.0
+Epoch 23/100: Accuracy = 96.46017699115043, Loss = 0.1243348908610642
+Epoch 24/100: Accuracy = 98.72015751907458, Loss = 0.0
+Epoch 24/100: Accuracy = 96.01769911504425, Loss = 0.11141304195916746
+Early stopping
+[DEBUG] Starting analytic re-alignment
+[DEBUG] Initialized Acc_tasks matrix for 5 tasks
+
+ ======== Evaluate on valid set ========
+Task 0: Accuracy == 95.35398230088495, Test CE Loss == 0.3623738215828274 ;
+
+ ======== Evaluate on test set ========
+Task 0: Accuracy == 93.2890365448505, Test CE Loss == 0.37449380410888633 ;
+
+--> Task 1: 2 classes in total
+[DEBUG] Incremental task 1: analytic classifier updated
+
+ ======== Evaluate on valid set ========
+Task 0: Accuracy == 71.01769911504425, Test CE Loss == 0.9348377234832541 ;
+Task 1: Accuracy == 67.92035398230088, Test CE Loss == 1.0219018587514417 ;
+
+ ======== Evaluate on test set ========
+Task 0: Accuracy == 70.6312292358804, Test CE Loss == 0.9892995043009823 ;
+Task 1: Accuracy == 64.1622340425532, Test CE Loss == 1.0637481205766857 ;
+
+--> Task 2: 2 classes in total
+[DEBUG] Incremental task 2: analytic classifier updated
+
+ ======== Evaluate on valid set ========
+Task 0: Accuracy == 67.69911504424779, Test CE Loss == 1.3064375080830486 ;
+Task 1: Accuracy == 60.17699115044248, Test CE Loss == 1.3967074412406137 ;
+Task 2: Accuracy == 55.75221238938053, Test CE Loss == 1.4348028318296433 ;
+
+ ======== Evaluate on test set ========
+Task 0: Accuracy == 64.11960132890366, Test CE Loss == 1.3628254021708133 ;
+Task 1: Accuracy == 58.97606382978723, Test CE Loss == 1.411927873221692 ;
+Task 2: Accuracy == 59.8937583001328, Test CE Loss == 1.4186038531224758 ;
+
+--> Task 3: 2 classes in total
+[DEBUG] Incremental task 3: analytic classifier updated
+
+ ======== Evaluate on valid set ========
+Task 0: Accuracy == 64.82300884955751, Test CE Loss == 1.5929289860239266 ;
+Task 1: Accuracy == 58.1858407079646, Test CE Loss == 1.6801820454675254 ;
+Task 2: Accuracy == 55.75221238938053, Test CE Loss == 1.7163087570652271 ;
+Task 3: Accuracy == 65.48672566371681, Test CE Loss == 1.5868563065650427 ;
+
+ ======== Evaluate on test set ========
+Task 0: Accuracy == 61.12956810631229, Test CE Loss == 1.6539700592410236 ;
+Task 1: Accuracy == 57.446808510638306, Test CE Loss == 1.689566994280421 ;
+Task 2: Accuracy == 54.980079681274894, Test CE Loss == 1.724521758957861 ;
+Task 3: Accuracy == 67.02127659574468, Test CE Loss == 1.5948127231748181 ;
+
+--> Task 4: 2 classes in total
+[DEBUG] Incremental task 4: analytic classifier updated
+
+ ======== Evaluate on valid set ========
+Task 0: Accuracy == 61.72566371681416, Test CE Loss == 1.842189167750176 ;
+Task 1: Accuracy == 53.53982300884957, Test CE Loss == 1.935223458112071 ;
+Task 2: Accuracy == 53.09734513274337, Test CE Loss == 1.9563740907599825 ;
+Task 3: Accuracy == 65.7079646017699, Test CE Loss == 1.8294691603967361 ;
+Task 4: Accuracy == 60.84070796460177, Test CE Loss == 1.8676341250005026 ;
+Accuracy matrix of all tasks:
+[[95.35  0.    0.    0.    0.  ]
+ [71.02 67.92  0.    0.    0.  ]
+ [67.7  60.18 55.75  0.    0.  ]
+ [64.82 58.19 55.75 65.49  0.  ]
+ [61.73 53.54 53.1  65.71 60.84]]
+
+ ======== Evaluate on test set ========
+Task 0: Accuracy == 60.332225913621265, Test CE Loss == 1.897209863225906 ;
+Task 1: Accuracy == 52.194148936170215, Test CE Loss == 1.9599376629825946 ;
+Task 2: Accuracy == 51.66002656042497, Test CE Loss == 1.9837111615926297 ;
+Task 3: Accuracy == 68.35106382978722, Test CE Loss == 1.827880661733281 ;
+Task 4: Accuracy == 63.297872340425535, Test CE Loss == 1.8469255994504892 ;
+Accuracy matrix of all tasks:
+[[93.29  0.    0.    0.    0.  ]
+ [70.63 64.16  0.    0.    0.  ]
+ [64.12 58.98 59.89  0.    0.  ]
+ [61.13 57.45 54.98 67.02  0.  ]
+ [60.33 52.19 51.66 68.35 63.3 ]]
+
+ Finish Run 4: total 772.024405002594 sec
+
+ All runs finish. Total running time: 3872.8852002620697 sec
+Valid Set:
+ Avg_End_Acc [57.59  6.43] Avg_End_Fgt [16.19  6.34] Avg_Cur_Acc [70.54  4.39] Avg_Acc [[91.19 67.12 60.37 58.   57.59]
+ [11.3   6.95  5.87  5.72  6.43]] Avg_Bwtp [0. 0.] 
+
+Test Set:
+Avg_End_Acc [57.33  6.23] Avg_End_Fgt [16.27  7.48] Avg_Cur_Acc [70.29  3.96] Avg_Acc [[90.15 66.32 60.71 58.   57.33]
+ [12.3   5.91  4.77  5.02  6.23]] Avg_Bwtp [0. 0.]

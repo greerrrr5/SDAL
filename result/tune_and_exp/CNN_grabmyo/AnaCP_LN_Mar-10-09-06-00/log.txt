@@ -1,0 +1,440 @@
+args=namespace(data='grabmyo', encoder='CNN', agent='AnaCP', norm='LN', Kphase=False, onei=False, base_ratio=0.5, base_train=True, earlystop=True, Adam=False, LinearProbe=2, BufferLinearProbe=False, scenario='class', runs=5, runs_val=2, seed=1234, verbose=False, path_prefix='/home/liujiali/Documents/gitLib/N-StationaryCIL/result/tune_and_exp', fix_order=False, reuse_best=False, tsne=False, tsne_g=False, cf_matrix=True, epochs=100, tune=False, ablation=False, teacher_eval=False, er_mode='task', buffer_tracker=False, early_stop=True, patience=5, input_norm='LN', mem_budget=0.05, head='Linear', criterion='CE', ncm_classifier=False, er_sub_type='balanced', en_ray=True, device='cuda', exp_path='/home/liujiali/Documents/gitLib/N-StationaryCIL/result/tune_and_exp/CNN_grabmyo/AnaCP_LN_Mar-10-09-06-00')
+
+ ######## Run 0, cls_order :[13, 11, 0, 12, 14, 2, 10, 7, 1, 9, 8, 4, 5, 6, 3, 15] ########
+namespace(data='grabmyo', encoder='CNN', agent='AnaCP', norm='LN', Kphase=False, onei=False, base_ratio=0.5, base_train=True, earlystop=True, Adam=False, LinearProbe=2, BufferLinearProbe=False, scenario='class', runs=5, runs_val=2, seed=1234, verbose=True, path_prefix='/home/liujiali/Documents/gitLib/N-StationaryCIL/result/tune_and_exp', fix_order=False, reuse_best=False, tsne=False, tsne_g=False, cf_matrix=True, epochs=100, tune=False, ablation=False, teacher_eval=False, er_mode='task', buffer_tracker=False, early_stop=True, patience=5, input_norm='LN', mem_budget=0.05, head='Linear', criterion='CE', ncm_classifier=False, er_sub_type='balanced', en_ray=False, device='cuda', exp_path='/home/liujiali/Documents/gitLib/N-StationaryCIL/result/tune_and_exp/CNN_grabmyo/AnaCP_LN_Mar-10-09-06-00', run_id=0, feature_dim=128, n_layers=4, dropout=0.3, ana_d=500, ana_reg=100.0, ana_heads=3, ana_samples=256, shared_cov=True, lr=0.001, lradj='TST', batch_size=64, weight_decay=0, stream_split='exp')
+Create exp stream : 5 tasks,  classes order [10, 7, 1, 9, 8, 4, 5, 6, 3, 15] 
+Input shape (L, D): (128, 28)
+Training set size: 20315; Val set size: 2260; Test set size: 7525
+
+--> Task 0: 2 classes in total
+[DEBUG] Initialized Acc_tasks matrix for 5 tasks
+DEBUG: AnaCP Classes Learned so far: [0, 1]
+
+ ======== Evaluate on valid set ========
+Task 0: Accuracy == 84.7345132743363, Test CE Loss == 0.0 ;
+
+ ======== Evaluate on test set ========
+Task 0: Accuracy == 85.3917662682603, Test CE Loss == 0.0 ;
+
+--> Task 1: 2 classes in total
+DEBUG: AnaCP Classes Learned so far: [0, 1, 2, 3]
+
+ ======== Evaluate on valid set ========
+Task 0: Accuracy == 70.35398230088495, Test CE Loss == 0.0 ;
+Task 1: Accuracy == 66.5929203539823, Test CE Loss == 0.0 ;
+
+ ======== Evaluate on test set ========
+Task 0: Accuracy == 70.78353253652058, Test CE Loss == 0.0 ;
+Task 1: Accuracy == 62.83244680851063, Test CE Loss == 0.0 ;
+
+--> Task 2: 2 classes in total
+DEBUG: AnaCP Classes Learned so far: [0, 1, 2, 3, 4, 5]
+
+ ======== Evaluate on valid set ========
+Task 0: Accuracy == 65.7079646017699, Test CE Loss == 0.0 ;
+Task 1: Accuracy == 48.23008849557522, Test CE Loss == 0.0 ;
+Task 2: Accuracy == 46.902654867256636, Test CE Loss == 0.0 ;
+
+ ======== Evaluate on test set ========
+Task 0: Accuracy == 64.7410358565737, Test CE Loss == 0.0 ;
+Task 1: Accuracy == 46.01063829787234, Test CE Loss == 0.0 ;
+Task 2: Accuracy == 48.0718085106383, Test CE Loss == 0.0 ;
+
+--> Task 3: 2 classes in total
+DEBUG: AnaCP Classes Learned so far: [0, 1, 2, 3, 4, 5, 6, 7]
+
+ ======== Evaluate on valid set ========
+Task 0: Accuracy == 54.424778761061944, Test CE Loss == 0.0 ;
+Task 1: Accuracy == 41.8141592920354, Test CE Loss == 0.0 ;
+Task 2: Accuracy == 45.79646017699115, Test CE Loss == 0.0 ;
+Task 3: Accuracy == 46.017699115044245, Test CE Loss == 0.0 ;
+
+ ======== Evaluate on test set ========
+Task 0: Accuracy == 55.97609561752988, Test CE Loss == 0.0 ;
+Task 1: Accuracy == 40.49202127659575, Test CE Loss == 0.0 ;
+Task 2: Accuracy == 43.21808510638298, Test CE Loss == 0.0 ;
+Task 3: Accuracy == 46.84385382059801, Test CE Loss == 0.0 ;
+
+--> Task 4: 2 classes in total
+DEBUG: AnaCP Classes Learned so far: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+
+ ======== Evaluate on valid set ========
+Task 0: Accuracy == 56.85840707964602, Test CE Loss == 0.0 ;
+Task 1: Accuracy == 34.292035398230084, Test CE Loss == 0.0 ;
+Task 2: Accuracy == 37.610619469026545, Test CE Loss == 0.0 ;
+Task 3: Accuracy == 36.283185840707965, Test CE Loss == 0.0 ;
+Task 4: Accuracy == 38.49557522123894, Test CE Loss == 0.0 ;
+Accuracy matrix of all tasks:
+[[84.73  0.    0.    0.    0.  ]
+ [70.35 66.59  0.    0.    0.  ]
+ [65.71 48.23 46.9   0.    0.  ]
+ [54.42 41.81 45.8  46.02  0.  ]
+ [56.86 34.29 37.61 36.28 38.5 ]]
+
+ ======== Evaluate on test set ========
+Task 0: Accuracy == 54.448871181938905, Test CE Loss == 0.0 ;
+Task 1: Accuracy == 33.111702127659576, Test CE Loss == 0.0 ;
+Task 2: Accuracy == 38.763297872340424, Test CE Loss == 0.0 ;
+Task 3: Accuracy == 38.604651162790695, Test CE Loss == 0.0 ;
+Task 4: Accuracy == 38.778220451527226, Test CE Loss == 0.0 ;
+Accuracy matrix of all tasks:
+[[85.39  0.    0.    0.    0.  ]
+ [70.78 62.83  0.    0.    0.  ]
+ [64.74 46.01 48.07  0.    0.  ]
+ [55.98 40.49 43.22 46.84  0.  ]
+ [54.45 33.11 38.76 38.6  38.78]]
+
+ Finish Run 0: total 23.886621713638306 sec
+
+ ######## Run 1, cls_order :[1, 4, 9, 10, 5, 13, 15, 0, 8, 6, 12, 7, 3, 14, 2, 11] ########
+namespace(data='grabmyo', encoder='CNN', agent='AnaCP', norm='LN', Kphase=False, onei=False, base_ratio=0.5, base_train=True, earlystop=True, Adam=False, LinearProbe=2, BufferLinearProbe=False, scenario='class', runs=5, runs_val=2, seed=1234, verbose=True, path_prefix='/home/liujiali/Documents/gitLib/N-StationaryCIL/result/tune_and_exp', fix_order=False, reuse_best=False, tsne=False, tsne_g=False, cf_matrix=True, epochs=100, tune=False, ablation=False, teacher_eval=False, er_mode='task', buffer_tracker=False, early_stop=True, patience=5, input_norm='LN', mem_budget=0.05, head='Linear', criterion='CE', ncm_classifier=False, er_sub_type='balanced', en_ray=False, device='cuda', exp_path='/home/liujiali/Documents/gitLib/N-StationaryCIL/result/tune_and_exp/CNN_grabmyo/AnaCP_LN_Mar-10-09-06-00', run_id=1, feature_dim=128, n_layers=4, dropout=0.3, ana_d=500, ana_reg=100.0, ana_heads=3, ana_samples=256, shared_cov=True, lr=0.001, lradj='TST', batch_size=64, weight_decay=0, stream_split='exp')
+Create exp stream : 5 tasks,  classes order [15, 0, 8, 6, 12, 7, 3, 14, 2, 11] 
+Input shape (L, D): (128, 28)
+Training set size: 20314; Val set size: 2260; Test set size: 7526
+
+--> Task 0: 2 classes in total
+[DEBUG] Initialized Acc_tasks matrix for 5 tasks
+DEBUG: AnaCP Classes Learned so far: [0, 1]
+
+ ======== Evaluate on valid set ========
+Task 0: Accuracy == 65.2654867256637, Test CE Loss == 0.0 ;
+
+ ======== Evaluate on test set ========
+Task 0: Accuracy == 66.86586985391766, Test CE Loss == 0.0 ;
+
+--> Task 1: 2 classes in total
+DEBUG: AnaCP Classes Learned so far: [0, 1, 2, 3]
+
+ ======== Evaluate on valid set ========
+Task 0: Accuracy == 42.69911504424779, Test CE Loss == 0.0 ;
+Task 1: Accuracy == 69.24778761061947, Test CE Loss == 0.0 ;
+
+ ======== Evaluate on test set ========
+Task 0: Accuracy == 44.42231075697211, Test CE Loss == 0.0 ;
+Task 1: Accuracy == 68.75, Test CE Loss == 0.0 ;
+
+--> Task 2: 2 classes in total
+DEBUG: AnaCP Classes Learned so far: [0, 1, 2, 3, 4, 5]
+
+ ======== Evaluate on valid set ========
+Task 0: Accuracy == 39.38053097345133, Test CE Loss == 0.0 ;
+Task 1: Accuracy == 56.63716814159292, Test CE Loss == 0.0 ;
+Task 2: Accuracy == 64.38053097345133, Test CE Loss == 0.0 ;
+
+ ======== Evaluate on test set ========
+Task 0: Accuracy == 39.7078353253652, Test CE Loss == 0.0 ;
+Task 1: Accuracy == 55.319148936170215, Test CE Loss == 0.0 ;
+Task 2: Accuracy == 60.823373173970786, Test CE Loss == 0.0 ;
+
+--> Task 3: 2 classes in total
+DEBUG: AnaCP Classes Learned so far: [0, 1, 2, 3, 4, 5, 6, 7]
+
+ ======== Evaluate on valid set ========
+Task 0: Accuracy == 39.15929203539823, Test CE Loss == 0.0 ;
+Task 1: Accuracy == 50.66371681415929, Test CE Loss == 0.0 ;
+Task 2: Accuracy == 54.20353982300885, Test CE Loss == 0.0 ;
+Task 3: Accuracy == 49.11504424778761, Test CE Loss == 0.0 ;
+
+ ======== Evaluate on test set ========
+Task 0: Accuracy == 39.9734395750332, Test CE Loss == 0.0 ;
+Task 1: Accuracy == 48.40425531914894, Test CE Loss == 0.0 ;
+Task 2: Accuracy == 50.0, Test CE Loss == 0.0 ;
+Task 3: Accuracy == 48.70431893687708, Test CE Loss == 0.0 ;
+
+--> Task 4: 2 classes in total
+DEBUG: AnaCP Classes Learned so far: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+
+ ======== Evaluate on valid set ========
+Task 0: Accuracy == 34.73451327433628, Test CE Loss == 0.0 ;
+Task 1: Accuracy == 39.15929203539823, Test CE Loss == 0.0 ;
+Task 2: Accuracy == 49.557522123893804, Test CE Loss == 0.0 ;
+Task 3: Accuracy == 50.88495575221239, Test CE Loss == 0.0 ;
+Task 4: Accuracy == 46.46017699115044, Test CE Loss == 0.0 ;
+Accuracy matrix of all tasks:
+[[65.27  0.    0.    0.    0.  ]
+ [42.7  69.25  0.    0.    0.  ]
+ [39.38 56.64 64.38  0.    0.  ]
+ [39.16 50.66 54.2  49.12  0.  ]
+ [34.73 39.16 49.56 50.88 46.46]]
+
+ ======== Evaluate on test set ========
+Task 0: Accuracy == 38.047808764940235, Test CE Loss == 0.0 ;
+Task 1: Accuracy == 38.82978723404255, Test CE Loss == 0.0 ;
+Task 2: Accuracy == 47.01195219123506, Test CE Loss == 0.0 ;
+Task 3: Accuracy == 46.44518272425249, Test CE Loss == 0.0 ;
+Task 4: Accuracy == 48.63787375415282, Test CE Loss == 0.0 ;
+Accuracy matrix of all tasks:
+[[66.87  0.    0.    0.    0.  ]
+ [44.42 68.75  0.    0.    0.  ]
+ [39.71 55.32 60.82  0.    0.  ]
+ [39.97 48.4  50.   48.7   0.  ]
+ [38.05 38.83 47.01 46.45 48.64]]
+
+ Finish Run 1: total 9.237148523330688 sec
+
+ ######## Run 2, cls_order :[5, 0, 2, 10, 15, 6, 14, 4, 7, 13, 8, 9, 12, 1, 11, 3] ########
+namespace(data='grabmyo', encoder='CNN', agent='AnaCP', norm='LN', Kphase=False, onei=False, base_ratio=0.5, base_train=True, earlystop=True, Adam=False, LinearProbe=2, BufferLinearProbe=False, scenario='class', runs=5, runs_val=2, seed=1234, verbose=True, path_prefix='/home/liujiali/Documents/gitLib/N-StationaryCIL/result/tune_and_exp', fix_order=False, reuse_best=False, tsne=False, tsne_g=False, cf_matrix=True, epochs=100, tune=False, ablation=False, teacher_eval=False, er_mode='task', buffer_tracker=False, early_stop=True, patience=5, input_norm='LN', mem_budget=0.05, head='Linear', criterion='CE', ncm_classifier=False, er_sub_type='balanced', en_ray=False, device='cuda', exp_path='/home/liujiali/Documents/gitLib/N-StationaryCIL/result/tune_and_exp/CNN_grabmyo/AnaCP_LN_Mar-10-09-06-00', run_id=2, feature_dim=128, n_layers=4, dropout=0.3, ana_d=500, ana_reg=100.0, ana_heads=3, ana_samples=256, shared_cov=True, lr=0.001, lradj='TST', batch_size=64, weight_decay=0, stream_split='exp')
+Create exp stream : 5 tasks,  classes order [14, 4, 7, 13, 8, 9, 12, 1, 11, 3] 
+Input shape (L, D): (128, 28)
+Training set size: 20316; Val set size: 2260; Test set size: 7524
+
+--> Task 0: 2 classes in total
+[DEBUG] Initialized Acc_tasks matrix for 5 tasks
+DEBUG: AnaCP Classes Learned so far: [0, 1]
+
+ ======== Evaluate on valid set ========
+Task 0: Accuracy == 79.20353982300885, Test CE Loss == 0.0 ;
+
+ ======== Evaluate on test set ========
+Task 0: Accuracy == 76.06382978723404, Test CE Loss == 0.0 ;
+
+--> Task 1: 2 classes in total
+DEBUG: AnaCP Classes Learned so far: [0, 1, 2, 3]
+
+ ======== Evaluate on valid set ========
+Task 0: Accuracy == 57.743362831858406, Test CE Loss == 0.0 ;
+Task 1: Accuracy == 71.90265486725663, Test CE Loss == 0.0 ;
+
+ ======== Evaluate on test set ========
+Task 0: Accuracy == 58.84308510638297, Test CE Loss == 0.0 ;
+Task 1: Accuracy == 73.62126245847176, Test CE Loss == 0.0 ;
+
+--> Task 2: 2 classes in total
+DEBUG: AnaCP Classes Learned so far: [0, 1, 2, 3, 4, 5]
+
+ ======== Evaluate on valid set ========
+Task 0: Accuracy == 44.690265486725664, Test CE Loss == 0.0 ;
+Task 1: Accuracy == 59.29203539823009, Test CE Loss == 0.0 ;
+Task 2: Accuracy == 56.19469026548673, Test CE Loss == 0.0 ;
+
+ ======== Evaluate on test set ========
+Task 0: Accuracy == 44.880319148936174, Test CE Loss == 0.0 ;
+Task 1: Accuracy == 61.66112956810631, Test CE Loss == 0.0 ;
+Task 2: Accuracy == 52.59308510638297, Test CE Loss == 0.0 ;
+
+--> Task 3: 2 classes in total
+DEBUG: AnaCP Classes Learned so far: [0, 1, 2, 3, 4, 5, 6, 7]
+
+ ======== Evaluate on valid set ========
+Task 0: Accuracy == 36.50442477876106, Test CE Loss == 0.0 ;
+Task 1: Accuracy == 55.309734513274336, Test CE Loss == 0.0 ;
+Task 2: Accuracy == 47.56637168141593, Test CE Loss == 0.0 ;
+Task 3: Accuracy == 42.256637168141594, Test CE Loss == 0.0 ;
+
+ ======== Evaluate on test set ========
+Task 0: Accuracy == 40.49202127659575, Test CE Loss == 0.0 ;
+Task 1: Accuracy == 55.880398671096344, Test CE Loss == 0.0 ;
+Task 2: Accuracy == 42.5531914893617, Test CE Loss == 0.0 ;
+Task 3: Accuracy == 41.12956810631229, Test CE Loss == 0.0 ;
+
+--> Task 4: 2 classes in total
+DEBUG: AnaCP Classes Learned so far: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+
+ ======== Evaluate on valid set ========
+Task 0: Accuracy == 36.50442477876106, Test CE Loss == 0.0 ;
+Task 1: Accuracy == 53.53982300884957, Test CE Loss == 0.0 ;
+Task 2: Accuracy == 48.451327433628315, Test CE Loss == 0.0 ;
+Task 3: Accuracy == 34.292035398230084, Test CE Loss == 0.0 ;
+Task 4: Accuracy == 44.24778761061947, Test CE Loss == 0.0 ;
+Accuracy matrix of all tasks:
+[[79.2   0.    0.    0.    0.  ]
+ [57.74 71.9   0.    0.    0.  ]
+ [44.69 59.29 56.19  0.    0.  ]
+ [36.5  55.31 47.57 42.26  0.  ]
+ [36.5  53.54 48.45 34.29 44.25]]
+
+ ======== Evaluate on test set ========
+Task 0: Accuracy == 36.63563829787234, Test CE Loss == 0.0 ;
+Task 1: Accuracy == 53.35548172757475, Test CE Loss == 0.0 ;
+Task 2: Accuracy == 42.22074468085106, Test CE Loss == 0.0 ;
+Task 3: Accuracy == 33.95348837209302, Test CE Loss == 0.0 ;
+Task 4: Accuracy == 40.70385126162019, Test CE Loss == 0.0 ;
+Accuracy matrix of all tasks:
+[[76.06  0.    0.    0.    0.  ]
+ [58.84 73.62  0.    0.    0.  ]
+ [44.88 61.66 52.59  0.    0.  ]
+ [40.49 55.88 42.55 41.13  0.  ]
+ [36.64 53.36 42.22 33.95 40.7 ]]
+
+ Finish Run 2: total 9.074206829071045 sec
+
+ ######## Run 3, cls_order :[8, 5, 3, 6, 12, 15, 10, 1, 0, 13, 14, 2, 4, 9, 7, 11] ########
+namespace(data='grabmyo', encoder='CNN', agent='AnaCP', norm='LN', Kphase=False, onei=False, base_ratio=0.5, base_train=True, earlystop=True, Adam=False, LinearProbe=2, BufferLinearProbe=False, scenario='class', runs=5, runs_val=2, seed=1234, verbose=True, path_prefix='/home/liujiali/Documents/gitLib/N-StationaryCIL/result/tune_and_exp', fix_order=False, reuse_best=False, tsne=False, tsne_g=False, cf_matrix=True, epochs=100, tune=False, ablation=False, teacher_eval=False, er_mode='task', buffer_tracker=False, early_stop=True, patience=5, input_norm='LN', mem_budget=0.05, head='Linear', criterion='CE', ncm_classifier=False, er_sub_type='balanced', en_ray=False, device='cuda', exp_path='/home/liujiali/Documents/gitLib/N-StationaryCIL/result/tune_and_exp/CNN_grabmyo/AnaCP_LN_Mar-10-09-06-00', run_id=3, feature_dim=128, n_layers=4, dropout=0.3, ana_d=500, ana_reg=100.0, ana_heads=3, ana_samples=256, shared_cov=True, lr=0.001, lradj='TST', batch_size=64, weight_decay=0, stream_split='exp')
+Create exp stream : 5 tasks,  classes order [10, 1, 0, 13, 14, 2, 4, 9, 7, 11] 
+Input shape (L, D): (128, 28)
+Training set size: 20316; Val set size: 2260; Test set size: 7524
+
+--> Task 0: 2 classes in total
+[DEBUG] Initialized Acc_tasks matrix for 5 tasks
+DEBUG: AnaCP Classes Learned so far: [0, 1]
+
+ ======== Evaluate on valid set ========
+Task 0: Accuracy == 84.2920353982301, Test CE Loss == 0.0 ;
+
+ ======== Evaluate on test set ========
+Task 0: Accuracy == 83.18936877076412, Test CE Loss == 0.0 ;
+
+--> Task 1: 2 classes in total
+DEBUG: AnaCP Classes Learned so far: [0, 1, 2, 3]
+
+ ======== Evaluate on valid set ========
+Task 0: Accuracy == 68.36283185840708, Test CE Loss == 0.0 ;
+Task 1: Accuracy == 67.69911504424779, Test CE Loss == 0.0 ;
+
+ ======== Evaluate on test set ========
+Task 0: Accuracy == 68.83720930232559, Test CE Loss == 0.0 ;
+Task 1: Accuracy == 70.03322259136212, Test CE Loss == 0.0 ;
+
+--> Task 2: 2 classes in total
+DEBUG: AnaCP Classes Learned so far: [0, 1, 2, 3, 4, 5]
+
+ ======== Evaluate on valid set ========
+Task 0: Accuracy == 53.09734513274337, Test CE Loss == 0.0 ;
+Task 1: Accuracy == 64.60176991150442, Test CE Loss == 0.0 ;
+Task 2: Accuracy == 57.743362831858406, Test CE Loss == 0.0 ;
+
+ ======== Evaluate on test set ========
+Task 0: Accuracy == 50.631229235880404, Test CE Loss == 0.0 ;
+Task 1: Accuracy == 67.50830564784053, Test CE Loss == 0.0 ;
+Task 2: Accuracy == 56.9813829787234, Test CE Loss == 0.0 ;
+
+--> Task 3: 2 classes in total
+DEBUG: AnaCP Classes Learned so far: [0, 1, 2, 3, 4, 5, 6, 7]
+
+ ======== Evaluate on valid set ========
+Task 0: Accuracy == 53.31858407079646, Test CE Loss == 0.0 ;
+Task 1: Accuracy == 59.73451327433629, Test CE Loss == 0.0 ;
+Task 2: Accuracy == 49.7787610619469, Test CE Loss == 0.0 ;
+Task 3: Accuracy == 36.50442477876106, Test CE Loss == 0.0 ;
+
+ ======== Evaluate on test set ========
+Task 0: Accuracy == 49.23588039867109, Test CE Loss == 0.0 ;
+Task 1: Accuracy == 62.19269102990034, Test CE Loss == 0.0 ;
+Task 2: Accuracy == 47.140957446808514, Test CE Loss == 0.0 ;
+Task 3: Accuracy == 37.965425531914896, Test CE Loss == 0.0 ;
+
+--> Task 4: 2 classes in total
+DEBUG: AnaCP Classes Learned so far: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+
+ ======== Evaluate on valid set ========
+Task 0: Accuracy == 44.690265486725664, Test CE Loss == 0.0 ;
+Task 1: Accuracy == 54.20353982300885, Test CE Loss == 0.0 ;
+Task 2: Accuracy == 45.79646017699115, Test CE Loss == 0.0 ;
+Task 3: Accuracy == 31.858407079646017, Test CE Loss == 0.0 ;
+Task 4: Accuracy == 59.29203539823009, Test CE Loss == 0.0 ;
+Accuracy matrix of all tasks:
+[[84.29  0.    0.    0.    0.  ]
+ [68.36 67.7   0.    0.    0.  ]
+ [53.1  64.6  57.74  0.    0.  ]
+ [53.32 59.73 49.78 36.5   0.  ]
+ [44.69 54.2  45.8  31.86 59.29]]
+
+ ======== Evaluate on test set ========
+Task 0: Accuracy == 40.93023255813954, Test CE Loss == 0.0 ;
+Task 1: Accuracy == 56.810631229235874, Test CE Loss == 0.0 ;
+Task 2: Accuracy == 42.952127659574465, Test CE Loss == 0.0 ;
+Task 3: Accuracy == 34.04255319148936, Test CE Loss == 0.0 ;
+Task 4: Accuracy == 58.23373173970784, Test CE Loss == 0.0 ;
+Accuracy matrix of all tasks:
+[[83.19  0.    0.    0.    0.  ]
+ [68.84 70.03  0.    0.    0.  ]
+ [50.63 67.51 56.98  0.    0.  ]
+ [49.24 62.19 47.14 37.97  0.  ]
+ [40.93 56.81 42.95 34.04 58.23]]
+
+ Finish Run 3: total 9.971336603164673 sec
+
+ ######## Run 4, cls_order :[7, 6, 0, 10, 15, 5, 1, 11, 9, 8, 12, 3, 2, 13, 14, 4] ########
+namespace(data='grabmyo', encoder='CNN', agent='AnaCP', norm='LN', Kphase=False, onei=False, base_ratio=0.5, base_train=True, earlystop=True, Adam=False, LinearProbe=2, BufferLinearProbe=False, scenario='class', runs=5, runs_val=2, seed=1234, verbose=True, path_prefix='/home/liujiali/Documents/gitLib/N-StationaryCIL/result/tune_and_exp', fix_order=False, reuse_best=False, tsne=False, tsne_g=False, cf_matrix=True, epochs=100, tune=False, ablation=False, teacher_eval=False, er_mode='task', buffer_tracker=False, early_stop=True, patience=5, input_norm='LN', mem_budget=0.05, head='Linear', criterion='CE', ncm_classifier=False, er_sub_type='balanced', en_ray=False, device='cuda', exp_path='/home/liujiali/Documents/gitLib/N-StationaryCIL/result/tune_and_exp/CNN_grabmyo/AnaCP_LN_Mar-10-09-06-00', run_id=4, feature_dim=128, n_layers=4, dropout=0.3, ana_d=500, ana_reg=100.0, ana_heads=3, ana_samples=256, shared_cov=True, lr=0.001, lradj='TST', batch_size=64, weight_decay=0, stream_split='exp')
+Create exp stream : 5 tasks,  classes order [1, 11, 9, 8, 12, 3, 2, 13, 14, 4] 
+Input shape (L, D): (128, 28)
+Training set size: 20317; Val set size: 2260; Test set size: 7523
+
+--> Task 0: 2 classes in total
+[DEBUG] Initialized Acc_tasks matrix for 5 tasks
+DEBUG: AnaCP Classes Learned so far: [0, 1]
+
+ ======== Evaluate on valid set ========
+Task 0: Accuracy == 83.1858407079646, Test CE Loss == 0.0 ;
+
+ ======== Evaluate on test set ========
+Task 0: Accuracy == 84.51827242524918, Test CE Loss == 0.0 ;
+
+--> Task 1: 2 classes in total
+DEBUG: AnaCP Classes Learned so far: [0, 1, 2, 3]
+
+ ======== Evaluate on valid set ========
+Task 0: Accuracy == 65.7079646017699, Test CE Loss == 0.0 ;
+Task 1: Accuracy == 66.8141592920354, Test CE Loss == 0.0 ;
+
+ ======== Evaluate on test set ========
+Task 0: Accuracy == 62.12624584717608, Test CE Loss == 0.0 ;
+Task 1: Accuracy == 68.21808510638297, Test CE Loss == 0.0 ;
+
+--> Task 2: 2 classes in total
+DEBUG: AnaCP Classes Learned so far: [0, 1, 2, 3, 4, 5]
+
+ ======== Evaluate on valid set ========
+Task 0: Accuracy == 50.0, Test CE Loss == 0.0 ;
+Task 1: Accuracy == 58.4070796460177, Test CE Loss == 0.0 ;
+Task 2: Accuracy == 52.43362831858407, Test CE Loss == 0.0 ;
+
+ ======== Evaluate on test set ========
+Task 0: Accuracy == 49.435215946843854, Test CE Loss == 0.0 ;
+Task 1: Accuracy == 58.6436170212766, Test CE Loss == 0.0 ;
+Task 2: Accuracy == 51.72642762284197, Test CE Loss == 0.0 ;
+
+--> Task 3: 2 classes in total
+DEBUG: AnaCP Classes Learned so far: [0, 1, 2, 3, 4, 5, 6, 7]
+
+ ======== Evaluate on valid set ========
+Task 0: Accuracy == 40.48672566371682, Test CE Loss == 0.0 ;
+Task 1: Accuracy == 54.424778761061944, Test CE Loss == 0.0 ;
+Task 2: Accuracy == 44.690265486725664, Test CE Loss == 0.0 ;
+Task 3: Accuracy == 50.442477876106196, Test CE Loss == 0.0 ;
+
+ ======== Evaluate on test set ========
+Task 0: Accuracy == 40.26578073089701, Test CE Loss == 0.0 ;
+Task 1: Accuracy == 53.590425531914896, Test CE Loss == 0.0 ;
+Task 2: Accuracy == 44.02390438247012, Test CE Loss == 0.0 ;
+Task 3: Accuracy == 48.0718085106383, Test CE Loss == 0.0 ;
+
+--> Task 4: 2 classes in total
+DEBUG: AnaCP Classes Learned so far: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+
+ ======== Evaluate on valid set ========
+Task 0: Accuracy == 38.49557522123894, Test CE Loss == 0.0 ;
+Task 1: Accuracy == 47.123893805309734, Test CE Loss == 0.0 ;
+Task 2: Accuracy == 38.49557522123894, Test CE Loss == 0.0 ;
+Task 3: Accuracy == 49.336283185840706, Test CE Loss == 0.0 ;
+Task 4: Accuracy == 34.070796460176986, Test CE Loss == 0.0 ;
+Accuracy matrix of all tasks:
+[[83.19  0.    0.    0.    0.  ]
+ [65.71 66.81  0.    0.    0.  ]
+ [50.   58.41 52.43  0.    0.  ]
+ [40.49 54.42 44.69 50.44  0.  ]
+ [38.5  47.12 38.5  49.34 34.07]]
+
+ ======== Evaluate on test set ========
+Task 0: Accuracy == 37.3421926910299, Test CE Loss == 0.0 ;
+Task 1: Accuracy == 44.28191489361702, Test CE Loss == 0.0 ;
+Task 2: Accuracy == 38.51261620185923, Test CE Loss == 0.0 ;
+Task 3: Accuracy == 46.54255319148936, Test CE Loss == 0.0 ;
+Task 4: Accuracy == 36.63563829787234, Test CE Loss == 0.0 ;
+Accuracy matrix of all tasks:
+[[84.52  0.    0.    0.    0.  ]
+ [62.13 68.22  0.    0.    0.  ]
+ [49.44 58.64 51.73  0.    0.  ]
+ [40.27 53.59 44.02 48.07  0.  ]
+ [37.34 44.28 38.51 46.54 36.64]]
+
+ Finish Run 4: total 8.587862491607666 sec
+
+ All runs finish. Total running time: 60.76469898223877 sec
+Valid Set:
+ Avg_End_Acc [43.39  3.14] Avg_End_Fgt [19.03  1.23] Avg_Cur_Acc [58.54  2.15] Avg_Acc [[79.34 64.71 54.51 47.61 43.39]
+ [10.13  6.33  2.76  2.02  3.14]] Avg_Bwtp [0. 0.] 
+
+Test Set:
+Avg_End_Acc [42.63  3.17] Avg_End_Fgt [19.48  1.5 ] Avg_Cur_Acc [58.21  2.42] Avg_Acc [[79.21 64.85 53.92 46.81 42.63]
+ [ 9.71  6.06  3.16  1.84  3.17]] Avg_Bwtp [0. 0.]
