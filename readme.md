@@ -12,8 +12,7 @@ The environment requirements are consistent with the [TSCIL](https://github.com/
 
 ## 📂 Data Configuration
 
-The project utilizes two main data sources depending on the algorithm being executed. You must manually toggle the data path in `utils/setup_elements.py` before running the experiments.
-
+The project utilizes two main data sources depending on the algorithm being executed. You must manually toggle the data path in `utils/setup_elements.py` before running the experiments. And `/data` can be downloaded in [Google Drive](https://drive.google.com/drive/folders/1kylh_VRsJI7qKYf0NVRzsm4U9o1dbWrB?usp=sharing).
 ### 1. Data Path for SDAL
 
 For our proposed **SDAL** method, please use the combined time-frequency data:
@@ -25,6 +24,9 @@ For our proposed **SDAL** method, please use the combined time-frequency data:
 For reproducing other algorithms (including AnaCP and DSAL), please use the standard saved data:
 
 * **Path:** `/data/saved/`
+
+  
+
 
 ---
 
