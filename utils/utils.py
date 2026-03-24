@@ -198,13 +198,7 @@ class NormDecorrelationLoss(nn.Module):
         super().__init__()
         self.lambda_decorr = lambda_decorr
 
-    def forward(self, features, logits, ce_loss):
-        """
-        features: (B, D)
-        logits: just for ce_loss passthrough
-        ce_loss: CrossEntropyLoss(logits, target)
-        """
-
+    def forward(self, features, ce_loss):
         batch_size, feat_dim = features.shape
         X = features - features.mean(dim=0, keepdim=True)   
         G = X.t() @ X      
