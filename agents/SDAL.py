@@ -80,7 +80,7 @@ class SDALLearner(BaseLearner):
                     
                 for epoch in range(self.args.epochs):
                     epoch_loss_train, _,_,epoch_acc_train = self.train_epoch(train_dataloader, epoch=epoch)
-                    epoch_loss_val, _,_,epoch_acc_val = self.cross_entropy_epoch_runforSDAL(val_dataloader, 
+                    epoch_loss_val, _,_,epoch_acc_val = self.cross_entropy_epoch_runforval(val_dataloader, 
                                                                                     mode='val')
                     if self.args.lradj != 'TST':
                         adjust_learning_rate(self.optimizer, self.scheduler, epoch + 1, self.args)
@@ -179,9 +179,7 @@ class SDALLearner(BaseLearner):
         batch_count = 0
 
         # 初始化解相关损失计算器（如果需要）
-        decorr_criterion = None
-        if self.args.Normdecorr:
-            decorr_criterion = NormDecorrelationLoss(lambda_decorr=self.args.lambda_Normdecorr)
+        decorr_criterion = NormDecorrelationLoss(lambda_decorr=self.args.lambda_Normdecorr)
 
         self.acil.eval()
 
@@ -198,17 +196,12 @@ class SDALLearner(BaseLearner):
                 # 累加交叉熵损失
                 epoch_ce_loss += ce_loss.item()
 
-                # 计算解相关损失（如果需要）
-                if decorr_criterion is not None:
-                    
-                    features = self.model.feature(x)
-                    # features = self.model.encoder(x)
-                    _, _, decorr_loss = decorr_criterion(features, outputs, ce_loss)
-                    epoch_decorr_loss += decorr_loss.item()
-                    # 验证模式下，总损失就是交叉熵损失
-                    epoch_total_loss += ce_loss.item()
-                else:
-                    epoch_total_loss += ce_loss.item()
+                features = self.model.feature(x)
+                # features = self.model.encoder(x)
+                _, _, decorr_loss = decorr_criterion(features, outputs, ce_loss)
+                epoch_decorr_loss += decorr_loss.item()
+                # 验证模式下，总损失就是交叉熵损失
+                epoch_total_loss += ce_loss.item()
 
             # 计算准确率
             prediction = torch.argmax(outputs, dim=1)
@@ -228,7 +221,7 @@ class SDALLearner(BaseLearner):
             # 返回2个值：总损失、准确率（这种情况下总损失=CE损失）
             return avg_total_loss, None, None, epoch_acc
     
-    def cross_entropy_epoch_runforSDAL(self, dataloader, epoch=None, mode='train'):
+    def cross_entropy_epoch_runforval(self, dataloader, epoch=None, mode='val'):
         total = 0
         correct = 0
         epoch_total_loss = 0  # 总损失
@@ -236,12 +229,7 @@ class SDALLearner(BaseLearner):
         epoch_decorr_loss = 0 # 解相关损失
         batch_count = 0
 
-        # 初始化解相关损失计算器（如果需要）
-        decorr_criterion = None
-        if self.args.Normdecorr:
-            decorr_criterion = NormDecorrelationLoss(lambda_decorr=self.args.lambda_Normdecorr)
-
-       
+        decorr_criterion = NormDecorrelationLoss(lambda_decorr=self.args.lambda_Normdecorr)
         self.model.eval()
 
         for batch_id, (x, y) in enumerate(dataloader):
@@ -250,8 +238,6 @@ class SDALLearner(BaseLearner):
 
             if y.size == 1:
                 y.unsqueeze()
-
-
             with torch.no_grad():
                 outputs = self.model(x)
                 ce_loss = self.criterion(outputs, y)
@@ -259,15 +245,11 @@ class SDALLearner(BaseLearner):
                 # 累加交叉熵损失
                 epoch_ce_loss += ce_loss.item()
 
-                # 计算解相关损失（如果需要）
-                if decorr_criterion is not None:
-                    features = self.model.encoder(x)
-                    _, _, decorr_loss = decorr_criterion(features, outputs, ce_loss)
-                    epoch_decorr_loss += decorr_loss.item()
-                    # 验证模式下，总损失就是交叉熵损失
-                    epoch_total_loss += ce_loss.item()
-                else:
-                    epoch_total_loss += ce_loss.item()
+                features = self.model.encoder(x)
+                _, _, decorr_loss = decorr_criterion(features, ce_loss)
+                epoch_decorr_loss += decorr_loss.item()
+                # 验证模式下，总损失就是交叉熵损失
+                epoch_total_loss += ce_loss.item()
 
             # 计算准确率
             prediction = torch.argmax(outputs, dim=1)
@@ -288,7 +270,7 @@ class SDALLearner(BaseLearner):
             return avg_total_loss, None, None, epoch_acc
    
     def train_epoch(self, dataloader, epoch):
-        """在初始化阶段执行基础训练"""        
+        """在初始化阶段执行基础训练fortrain"""        
         total = 0
         correct = 0
         epoch_total_loss = 0.0  # 统一命名为total_loss
@@ -296,10 +278,7 @@ class SDALLearner(BaseLearner):
         epoch_decorr_loss = 0.0  # 解相关损失
         batch_count = 0
 
-        # 初始化解相关损失计算器（如果需要）
-        decorr_criterion = None
-        if self.args.Normdecorr:
-            decorr_criterion = NormDecorrelationLoss(lambda_decorr=self.args.lambda_Normdecorr)
+        decorr_criterion = NormDecorrelationLoss(lambda_decorr=self.args.lambda_Normdecorr)
 
         self.model.train()
 
@@ -314,29 +293,19 @@ class SDALLearner(BaseLearner):
             self.optimizer.zero_grad()
             outputs = self.model(x)
 
-            if decorr_criterion is not None:
-                # 获取特征（假设您的模型有encoder方法）
-                features = self.model.feature(x)
-                # features = self.model.encoder(x)
-                ce_loss = self.criterion(outputs, y)
-                total_loss, ce_loss_val, decorr_loss = decorr_criterion(features, outputs, ce_loss)
+            # 获取特征（假设您的模型有encoder方法）
+            features = self.model.feature(x)
+            ce_loss = self.criterion(outputs, y)
+            total_loss, ce_loss_val, decorr_loss = decorr_criterion(features, ce_loss)
 
-                # 反向传播
-                total_loss.backward()
-                self.optimizer_step(epoch)
+            # 反向传播
+            total_loss.backward()
+            self.optimizer_step(epoch)
 
-                # 累加损失
-                epoch_total_loss += total_loss.item()
-                epoch_ce_loss += ce_loss_val.item()
-                epoch_decorr_loss += decorr_loss.item()
-            else:
-                ce_loss = self.criterion(outputs, y)
-                ce_loss.backward()
-                self.optimizer_step(epoch)
-
-                # 累加损失（这种情况下总损失就是CE损失）
-                epoch_total_loss += ce_loss.item()
-                epoch_ce_loss += ce_loss.item()
+            # 累加损失
+            epoch_total_loss += total_loss.item()
+            epoch_ce_loss += ce_loss_val.item()
+            epoch_decorr_loss += decorr_loss.item()
 
             # 计算准确率
             prediction = torch.argmax(outputs, dim=1)
