@@ -113,7 +113,6 @@ config_cl = {'LwF': {'lambda_kd_lwf': tune.grid_search([1, 1e1, 1e2, 1e3, 1e4]),
                       'separate_decay': True, 
                       'label_smoothing': 0, 
                       'momentum': 0.9,
-                      'Normdecorr':True,
                       'lambda_Normdecorr': 1e-03, 
                       'buffer_size': 8192, 
                       'lambda_0': 1e-3,
@@ -127,6 +126,13 @@ config_cl = {'LwF': {'lambda_kd_lwf': tune.grid_search([1, 1e1, 1e2, 1e3, 1e4]),
                       'momentum': 0.9,
                       'compensation_ratio':1,
                       'gamma_comp':1e-3,
+                     },
+             'ACIL': {
+                      'buffer_size': 8192,
+                      'gamma': 1e-1,
+                      'separate_decay': True,
+                      'label_smoothing': 0,
+                      'momentum': 0.9,
                      },
              'AnaCP': {
                       'ana_d': 500,
@@ -225,7 +231,7 @@ def modify_config_accordingly(args, config_generic, config_model, config_cl):
             config_cl[args.agent]['lambda_Normdecorr'] = 1e-10 
             config_cl[args.agent]['buffer_size'] = 12288
     
-    if args.agent in ['Inversion', 'Mnemonics','SDAL', 'DSAL', 'AnaCP', 'KAC']:
+    if args.agent in ['Inversion', 'Mnemonics','SDAL', 'DSAL', 'AnaCP', 'KAC','ACIL']:
         config_generic['lradj'] = 'TST'  # experiments showed 'TST' is always the best. Set it directly to reduce grid.
 
     if args.agent == 'Inversion':

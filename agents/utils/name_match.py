@@ -18,6 +18,7 @@ from agents.DSAL import DSALLearner
 from agents.KAC import KACLearner
 from agents.AnaCP import AnaCPLearner
 from agents.SDAL import SDALLearner
+from agents.ACIL import ACILLearner
 agents = {'SFT': SequentialFineTune,
           'ER': ExperienceReplay,
           'ER_Sub': ER_on_Subject,
@@ -38,6 +39,7 @@ agents = {'SFT': SequentialFineTune,
           'KAC':KACLearner,
           'AnaCP':AnaCPLearner,
           'SDAL': SDALLearner,
+          'ACIL':ACILLearner,
           }
 
 agents_replay = ['ER', 'DER', 'Herding', 'Mnemonics', 'ASER', 'Inversion', 'CLOPS', 'GR', 'ER_Sub', 'FastICARL']

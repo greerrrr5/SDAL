@@ -192,14 +192,6 @@ class SDALLearner(BaseLearner):
             with torch.no_grad():
                 outputs = self.acil(x)
                 ce_loss = self.criterion(outputs, y)
-
-                # 累加交叉熵损失
-                epoch_ce_loss += ce_loss.item()
-
-                features = self.model.feature(x)
-                # features = self.model.encoder(x)
-                _, _, decorr_loss = decorr_criterion(features, outputs, ce_loss)
-                epoch_decorr_loss += decorr_loss.item()
                 # 验证模式下，总损失就是交叉熵损失
                 epoch_total_loss += ce_loss.item()
 
@@ -209,17 +201,9 @@ class SDALLearner(BaseLearner):
 
                # 计算平均值
         avg_total_loss = epoch_total_loss / (batch_id+1) 
-        avg_ce_loss = epoch_ce_loss / (batch_id+1)  if batch_count > 0 else 0.0
-        avg_decorr_loss = epoch_decorr_loss / (batch_id+1)  if batch_count > 0 else 0.0
         epoch_acc = 100. * (correct / total) if total > 0 else 0.0
 
-        # 根据是否启用解相关损失返回不同的值
-        if decorr_criterion is not None:
-            # 返回4个值：总损失、CE损失、解相关损失、准确率
-            return avg_total_loss, avg_ce_loss, avg_decorr_loss, epoch_acc
-        else:
-            # 返回2个值：总损失、准确率（这种情况下总损失=CE损失）
-            return avg_total_loss, None, None, epoch_acc
+        return avg_total_loss, None, None, epoch_acc
     
     def cross_entropy_epoch_runforval(self, dataloader, epoch=None, mode='val'):
         total = 0
@@ -244,10 +228,6 @@ class SDALLearner(BaseLearner):
 
                 # 累加交叉熵损失
                 epoch_ce_loss += ce_loss.item()
-
-                features = self.model.encoder(x)
-                _, _, decorr_loss = decorr_criterion(features, ce_loss)
-                epoch_decorr_loss += decorr_loss.item()
                 # 验证模式下，总损失就是交叉熵损失
                 epoch_total_loss += ce_loss.item()
 
@@ -257,17 +237,9 @@ class SDALLearner(BaseLearner):
 
         # 计算平均值
         avg_total_loss = epoch_total_loss / (batch_id+1) 
-        avg_ce_loss = epoch_ce_loss / (batch_id+1)  if batch_count > 0 else 0.0
-        avg_decorr_loss = epoch_decorr_loss / (batch_id+1)  if batch_count > 0 else 0.0
         epoch_acc = 100. * (correct / total) if total > 0 else 0.0
 
-        # 根据是否启用解相关损失返回不同的值
-        if decorr_criterion is not None:
-            # 返回4个值：总损失、CE损失、解相关损失、准确率
-            return avg_total_loss, avg_ce_loss, avg_decorr_loss, epoch_acc
-        else:
-            # 返回2个值：总损失、准确率（这种情况下总损失=CE损失）
-            return avg_total_loss, None, None, epoch_acc
+        return avg_total_loss, None, None, epoch_acc
    
     def train_epoch(self, dataloader, epoch):
         """在初始化阶段执行基础训练fortrain"""        
