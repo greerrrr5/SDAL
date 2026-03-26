@@ -62,7 +62,7 @@ class ACILLearner(BaseLearner):
                 if self.args.separate_decay:
                     params = set_weight_decay(self.model, self.args.weight_decay)
                 else:
-                    params = model.parameters()
+                    params = self.model.parameters()
                 if self.args.Adam:
                     self.optimizer = set_optimizer(self.model, self.args, task_now=self.task_now)
                     self.scheduler = lr_scheduler.OneCycleLR(optimizer=self.optimizer,
