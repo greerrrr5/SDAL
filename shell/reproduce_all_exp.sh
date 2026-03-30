@@ -13,6 +13,10 @@ python main_tune.py --data dailysports --encoder CNN  --agent SFT --norm BN >> "
 # python main_tune.py --data dailysports --encoder CNN  --agent Offline --norm BN >> "$log_file" 2>&1 & wait
 # python main_tune.py --data dailysports --encoder CNN  --agent Offline --norm LN >> "$log_file" 2>&1 & wait
 # # Regularization
+# python main_tune.py --data dailysports --encoder CNN  --agent SI --norm BN >> "$log_file" 2>&1 & wait
+# python main_tune.py --data dailysports --encoder CNN  --agent SI --norm LN >> "$log_file" 2>&1 & wait
+# python main_tune.py --data dailysports --encoder CNN  --agent EWC --norm BN >> "$log_file" 2>&1 & wait
+# python main_tune.py --data dailysports --encoder CNN  --agent EWC --norm LN >> "$log_file" 2>&1 & wait
 # python main_tune.py --data dailysports --encoder CNN  --agent LwF --norm BN >> "$log_file" 2>&1 & wait
 # python main_tune.py --data dailysports --encoder CNN  --agent LwF --norm LN >> "$log_file" 2>&1 & wait
 # python main_tune.py --data dailysports --encoder CNN  --agent MAS --norm BN >> "$log_file" 2>&1 & wait
@@ -40,13 +44,21 @@ python main_tune.py --data dailysports --encoder CNN  --agent SFT --norm BN >> "
 # python main_tune.py --data dailysports --encoder CNN  --agent Inversion --norm LN >> "$log_file" 2>&1 & wait
 # python main_tune.py --data dailysports --encoder CNN  --agent Mnemonics --norm BN >> "$log_file" 2>&1 & wait
 # python main_tune.py --data dailysports --encoder CNN  --agent Mnemonics --norm LN >> "$log_file" 2>&1 & wait
-
+# # Analytic
+# python main_tune.py --data dailysports --encoder CNN  --agent AnaCP --norm BN >> "$log_file" 2>&1 & wait
+# python main_tune.py --data dailysports --encoder CNN  --agent AnaCP --norm LN >> "$log_file" 2>&1 & wait
+# python main_tune.py --data dailysports --encoder CNN  --agent DSAL --norm BN >> "$log_file" 2>&1 & wait
+# python main_tune.py --data dailysports --encoder CNN  --agent DSAL --norm LN >> "$log_file" 2>&1 & wait
+# python main_tune.py --data dailysports --encoder CNN  --agent ACIL --norm BN >> "$log_file" 2>&1 & wait
+# python main_tune.py --data dailysports --encoder CNN  --agent ACIL --norm LN >> "$log_file" 2>&1 & wait
 # ###########################################################################################################
 # python main_tune.py --data uwave --encoder CNN  --agent SFT --norm BN >> "$log_file" 2>&1 & wait
 # python main_tune.py --data uwave --encoder CNN  --agent SFT --norm LN >> "$log_file" 2>&1 & wait
 # python main_tune.py --data uwave --encoder CNN  --agent Offline --norm BN >> "$log_file" 2>&1 & wait
 # python main_tune.py --data uwave --encoder CNN  --agent Offline --norm LN >> "$log_file" 2>&1 & wait
 # # Regularization
+# python main_tune.py --data uwave --encoder CNN  --agent SI --norm BN >> "$log_file" 2>&1 & wait
+# python main_tune.py --data uwave --encoder CNN  --agent SI --norm LN >> "$log_file" 2>&1 & wait
 # python main_tune.py --data uwave --encoder CNN  --agent LwF --norm BN >> "$log_file" 2>&1 & wait
 # python main_tune.py --data uwave --encoder CNN  --agent LwF --norm LN >> "$log_file" 2>&1 & wait
 # python main_tune.py --data uwave --encoder CNN  --agent MAS --norm BN >> "$log_file" 2>&1 & wait
@@ -74,6 +86,13 @@ python main_tune.py --data dailysports --encoder CNN  --agent SFT --norm BN >> "
 # python main_tune.py --data uwave --encoder CNN  --agent Inversion --norm LN >> "$log_file" 2>&1 & wait
 # python main_tune.py --data uwave --encoder CNN  --agent Mnemonics --norm BN >> "$log_file" 2>&1 & wait
 # python main_tune.py --data uwave --encoder CNN  --agent Mnemonics --norm LN >> "$log_file" 2>&1 & wait
+# # Analytic
+# python main_tune.py --data uwave --encoder CNN  --agent AnaCP --norm BN >> "$log_file" 2>&1 & wait
+# python main_tune.py --data uwave --encoder CNN  --agent AnaCP --norm LN >> "$log_file" 2>&1 & wait
+# python main_tune.py --data uwave --encoder CNN  --agent DSAL --norm BN >> "$log_file" 2>&1 & wait
+# python main_tune.py --data uwave --encoder CNN  --agent DSAL --norm LN >> "$log_file" 2>&1 & wait
+# python main_tune.py --data uwave --encoder CNN  --agent ACIL --norm BN >> "$log_file" 2>&1 & wait
+# python main_tune.py --data uwave --encoder CNN  --agent ACIL --norm LN >> "$log_file" 2>&1 & wait
 # ############################################################################################################
 
 # python main_tune.py --data har --encoder CNN  --agent SFT --norm BN >> "$log_file" 2>&1 & wait
@@ -81,6 +100,10 @@ python main_tune.py --data dailysports --encoder CNN  --agent SFT --norm BN >> "
 # python main_tune.py --data har --encoder CNN  --agent Offline --norm BN >> "$log_file" 2>&1 & wait
 # python main_tune.py --data har --encoder CNN  --agent Offline --norm LN >> "$log_file" 2>&1 & wait
 # # Regularization
+# python main_tune.py --data har --encoder CNN  --agent SI --norm BN >> "$log_file" 2>&1 & wait
+# python main_tune.py --data har --encoder CNN  --agent SI --norm LN >> "$log_file" 2>&1 & wait
+# python main_tune.py --data har --encoder CNN  --agent EWC --norm BN >> "$log_file" 2>&1 & wait
+# python main_tune.py --data har --encoder CNN  --agent EWC --norm LN >> "$log_file" 2>&1 & wait
 # python main_tune.py --data har --encoder CNN  --agent LwF --norm BN >> "$log_file" 2>&1 & wait
 # python main_tune.py --data har --encoder CNN  --agent LwF --norm LN >> "$log_file" 2>&1 & wait
 # python main_tune.py --data har --encoder CNN  --agent MAS --norm BN >> "$log_file" 2>&1 & wait
@@ -108,6 +131,13 @@ python main_tune.py --data dailysports --encoder CNN  --agent SFT --norm BN >> "
 # python main_tune.py --data har --encoder CNN  --agent Inversion --norm LN >> "$log_file" 2>&1 & wait
 # python main_tune.py --data har --encoder CNN  --agent Mnemonics --norm BN >> "$log_file" 2>&1 & wait
 # python main_tune.py --data har --encoder CNN  --agent Mnemonics --norm LN >> "$log_file" 2>&1 & wait
+# # Analytic
+# python main_tune.py --data har --encoder CNN  --agent AnaCP --norm BN >> "$log_file" 2>&1 & wait
+# python main_tune.py --data har --encoder CNN  --agent AnaCP --norm LN >> "$log_file" 2>&1 & wait
+# python main_tune.py --data har --encoder CNN  --agent DSAL --norm BN >> "$log_file" 2>&1 & wait
+# python main_tune.py --data har --encoder CNN  --agent DSAL --norm LN >> "$log_file" 2>&1 & wait
+# python main_tune.py --data har --encoder CNN  --agent ACIL --norm BN >> "$log_file" 2>&1 & wait
+# python main_tune.py --data har --encoder CNN  --agent ACIL --norm LN >> "$log_file" 2>&1 & wait
 # ############################################################################################################
 
 # python main_tune.py --data wisdm --encoder CNN  --agent SFT --norm BN >> "$log_file" 2>&1 & wait
@@ -115,6 +145,10 @@ python main_tune.py --data dailysports --encoder CNN  --agent SFT --norm BN >> "
 # python main_tune.py --data wisdm --encoder CNN  --agent Offline --norm BN >> "$log_file" 2>&1 & wait
 # python main_tune.py --data wisdm --encoder CNN  --agent Offline --norm LN >> "$log_file" 2>&1 & wait
 # # Regularization
+# python main_tune.py --data wisdm --encoder CNN  --agent SI --norm BN >> "$log_file" 2>&1 & wait
+# python main_tune.py --data wisdm --encoder CNN  --agent SI --norm LN >> "$log_file" 2>&1 & wait
+# python main_tune.py --data wisdm --encoder CNN  --agent EWC --norm BN >> "$log_file" 2>&1 & wait
+# python main_tune.py --data wisdm --encoder CNN  --agent EWC --norm LN >> "$log_file" 2>&1 & wait
 # python main_tune.py --data wisdm --encoder CNN  --agent LwF --norm BN >> "$log_file" 2>&1 & wait
 # python main_tune.py --data wisdm --encoder CNN  --agent LwF --norm LN >> "$log_file" 2>&1 & wait
 # python main_tune.py --data wisdm --encoder CNN  --agent MAS --norm BN >> "$log_file" 2>&1 & wait
@@ -142,6 +176,13 @@ python main_tune.py --data dailysports --encoder CNN  --agent SFT --norm BN >> "
 # python main_tune.py --data wisdm --encoder CNN  --agent Inversion --norm LN >> "$log_file" 2>&1 & wait
 # python main_tune.py --data wisdm --encoder CNN  --agent Mnemonics --norm BN >> "$log_file" 2>&1 & wait
 # python main_tune.py --data wisdm --encoder CNN  --agent Mnemonics --norm LN >> "$log_file" 2>&1 & wait
+# # Analytic
+# python main_tune.py --data wisdm --encoder CNN  --agent AnaCP --norm BN >> "$log_file" 2>&1 & wait
+# python main_tune.py --data wisdm --encoder CNN  --agent AnaCP --norm LN >> "$log_file" 2>&1 & wait
+# python main_tune.py --data wisdm --encoder CNN  --agent DSAL --norm BN >> "$log_file" 2>&1 & wait
+# python main_tune.py --data wisdm --encoder CNN  --agent DSAL --norm LN >> "$log_file" 2>&1 & wait
+# python main_tune.py --data wisdm --encoder CNN  --agent ACIL --norm BN >> "$log_file" 2>&1 & wait
+# python main_tune.py --data wisdm --encoder CNN  --agent ACIL --norm LN >> "$log_file" 2>&1 & wait
 # ############################################################################################################
 
 # ############################################################################################################
@@ -150,6 +191,10 @@ python main_tune.py --data dailysports --encoder CNN  --agent SFT --norm BN >> "
 # python main_tune.py --data grabmyo --encoder CNN  --agent Offline --norm BN >> "$log_file" 2>&1 & wait
 # python main_tune.py --data grabmyo --encoder CNN  --agent Offline --norm LN >> "$log_file" 2>&1 & wait
 # # Regularization
+# python main_tune.py --data grabmyo --encoder CNN  --agent SI --norm BN >> "$log_file" 2>&1 & wait
+# python main_tune.py --data grabmyo --encoder CNN  --agent SI --norm LN >> "$log_file" 2>&1 & wait
+# python main_tune.py --data grabmyo --encoder CNN  --agent EWC --norm BN >> "$log_file" 2>&1 & wait
+# python main_tune.py --data grabmyo --encoder CNN  --agent EWC --norm LN >> "$log_file" 2>&1 & wait
 # python main_tune.py --data grabmyo --encoder CNN  --agent LwF --norm BN >> "$log_file" 2>&1 & wait
 # python main_tune.py --data grabmyo --encoder CNN  --agent LwF --norm LN >> "$log_file" 2>&1 & wait
 # python main_tune.py --data grabmyo --encoder CNN  --agent MAS --norm BN >> "$log_file" 2>&1 & wait
@@ -177,5 +222,12 @@ python main_tune.py --data dailysports --encoder CNN  --agent SFT --norm BN >> "
 # python main_tune.py --data grabmyo --encoder CNN  --agent Inversion --norm LN >> "$log_file" 2>&1 & wait
 # python main_tune.py --data grabmyo --encoder CNN  --agent Mnemonics --norm BN >> "$log_file" 2>&1 & wait
 # python main_tune.py --data grabmyo --encoder CNN  --agent Mnemonics --norm LN >> "$log_file" 2>&1 & wait
+# # Analytic
+# python main_tune.py --data grabmyo --encoder CNN  --agent AnaCP --norm BN >> "$log_file" 2>&1 & wait
+# python main_tune.py --data grabmyo --encoder CNN  --agent AnaCP --norm LN >> "$log_file" 2>&1 & wait
+# python main_tune.py --data grabmyo --encoder CNN  --agent DSAL --norm BN >> "$log_file" 2>&1 & wait
+# python main_tune.py --data grabmyo --encoder CNN  --agent DSAL --norm LN >> "$log_file" 2>&1 & wait
+# python main_tune.py --data grabmyo --encoder CNN  --agent ACIL --norm BN >> "$log_file" 2>&1 & wait
+# python main_tune.py --data grabmyo --encoder CNN  --agent ACIL --norm LN >> "$log_file" 2>&1 & wait
 # ############################################################################################################
 echo "==== 运行结束: $(date) ====" >> $log_file
