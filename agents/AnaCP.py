@@ -4,6 +4,9 @@ import torch.nn as nn
 import numpy as np
 from agents.base import BaseLearner
 from models.anacp import AnaCP 
+from utils.optimizer import set_optimizer, adjust_learning_rate
+from torch.optim import lr_scheduler
+from utils.utils import EarlyStopping, NormDecorrelationLoss
 from utils.data import Dataloader_from_numpy
 import os
 
@@ -45,9 +48,39 @@ class AnaCPLearner(BaseLearner):
         for label in current_unique:
             if label not in self.all_learned_labels:
                 self.all_learned_labels.append(label)
-
-        # 提取特征
         train_dataloader = Dataloader_from_numpy(x_train, y_train, self.args.batch_size, shuffle=False)
+        val_dataloader = Dataloader_from_numpy(x_val, y_val, self.args.batch_size, shuffle=False) 
+        if self.task_now == 0:
+            ##################base_training###################
+            params = self.model.parameters()
+            self.optimizer = set_optimizer(self.model, self.args, task_now=self.task_now)
+            self.scheduler = lr_scheduler.OneCycleLR(optimizer=self.optimizer,
+                                         steps_per_epoch=len(train_dataloader),
+                                         epochs=self.epochs,
+                                         max_lr=self.args.lr)
+            if self.args.earlystop:
+                patience = self.args.patience
+            else:
+                patience = 1000000
+            early_stopping = EarlyStopping(path=self.ckpt_path, patience=patience, mode='min', verbose=False)
+                
+            for epoch in range(self.args.epochs):
+                epoch_loss_train, _,_,epoch_acc_train = self.train_epoch(train_dataloader, epoch=epoch)
+                epoch_loss_val, _,_,epoch_acc_val = self.cross_entropy_epoch_runforval(val_dataloader, 
+                                                                                mode='val')
+                if self.args.lradj != 'TST':
+                    adjust_learning_rate(self.optimizer, self.scheduler, epoch + 1, self.args)
+                if self.args.verbose:
+                    super().epoch_loss_printer(epoch, epoch_acc_train, epoch_loss_train)
+                    super().epoch_loss_printer(epoch, epoch_acc_val, epoch_loss_val)
+                    
+                early_stopping(epoch_loss_val, self.model)
+                if early_stopping.early_stop:
+                    if self.args.verbose:
+                        print("Early stopping")
+                    break
+                        
+        ##################feature_extraction###################
         all_features, all_labels = [], []
         self.model.eval()
         with torch.no_grad():
@@ -59,7 +92,6 @@ class AnaCPLearner(BaseLearner):
 
         X = np.concatenate(all_features, axis=0)
         Y = np.concatenate(all_labels, axis=0)
-
         # 执行更新
         self.ana_engine.update(X, Y)
         
@@ -118,5 +150,102 @@ class AnaCPLearner(BaseLearner):
         acc = 100. * (correct / total)
         return 0.0, acc
 
+    # def train_epoch(self, dataloader, epoch):
+    #     return 0.0, 0.0
     def train_epoch(self, dataloader, epoch):
-        return 0.0, 0.0
+        """在初始化阶段执行基础训练"""        
+        total = 0
+        correct = 0
+        epoch_total_loss = 0.0  # 统一命名为total_loss
+        epoch_ce_loss = 0.0      # 交叉熵损失
+        epoch_decorr_loss = 0.0  # 解相关损失
+        batch_count = 0
+
+        # 初始化解相关损失计算器（如果需要）
+        decorr_criterion = None
+        if self.args.Normdecorr:
+            decorr_criterion = NormDecorrelationLoss(lambda_decorr=self.args.lambda_Normdecorr)
+        self.model.train()
+
+        for batch_id, (x, y) in enumerate(dataloader):
+            x, y = x.to(self.device), y.to(self.device)
+            total += y.size(0)
+
+            # 处理y维度
+            if y.size == 1:
+                y.unsqueeze()
+
+            self.optimizer.zero_grad()
+            outputs = self.model(x)
+            if decorr_criterion is not None:
+                features = self.model.feature(x)
+                ce_loss = self.criterion(outputs, y)
+                total_loss, ce_loss_val, decorr_loss = decorr_criterion(features, ce_loss)
+
+                # 反向传播
+                total_loss.backward()
+                self.optimizer_step(epoch)
+
+                # 累加损失
+                epoch_total_loss += total_loss.item()
+                epoch_ce_loss += ce_loss_val.item()
+                epoch_decorr_loss += decorr_loss.item()
+            else:
+                ce_loss = self.criterion(outputs, y)
+                ce_loss.backward()
+                self.optimizer_step(epoch)
+
+                # 累加损失（这种情况下总损失就是CE损失）
+                epoch_total_loss += ce_loss.item()
+                epoch_ce_loss += ce_loss.item()
+
+            # 计算准确率
+            prediction = torch.argmax(outputs, dim=1)
+            batch_correct = prediction.eq(y).sum().item()
+            correct += batch_correct
+
+        # 计算平均值
+        avg_total_loss = epoch_total_loss /  (batch_id+1)  if batch_count > 0 else 0.0
+        avg_ce_loss = epoch_ce_loss /  (batch_id+1)  if batch_count > 0 else 0.0
+        avg_decorr_loss = epoch_decorr_loss /  (batch_id+1)  if batch_count > 0 else 0.0
+        epoch_acc = 100. * (correct / total) if total > 0 else 0.0
+
+        return avg_total_loss, None, None,epoch_acc
+    def cross_entropy_epoch_runforval(self, dataloader, epoch=None, mode='train'):
+        total = 0
+        correct = 0
+        epoch_total_loss = 0  # 总损失
+        epoch_ce_loss = 0     # 交叉熵损失
+        epoch_decorr_loss = 0 # 解相关损失
+        batch_count = 0
+
+        # 初始化解相关损失计算器（如果需要）
+        decorr_criterion = None
+        self.model.eval()
+
+        for batch_id, (x, y) in enumerate(dataloader):
+            x, y = x.to(self.device), y.to(self.device)
+            total += y.size(0)
+
+            if y.size == 1:
+                y.unsqueeze()
+
+            with torch.no_grad():
+                outputs = self.model(x)
+                ce_loss = self.criterion(outputs, y)
+
+                # 累加交叉熵损失
+                epoch_ce_loss += ce_loss.item()
+                epoch_total_loss += ce_loss.item()
+
+            # 计算准确率
+            prediction = torch.argmax(outputs, dim=1)
+            correct += prediction.eq(y).sum().item()
+
+        # 计算平均值
+        avg_total_loss = epoch_total_loss / (batch_id+1) 
+        avg_ce_loss = epoch_ce_loss / (batch_id+1)  if batch_count > 0 else 0.0
+        avg_decorr_loss = epoch_decorr_loss / (batch_id+1)  if batch_count > 0 else 0.0
+        epoch_acc = 100. * (correct / total) if total > 0 else 0.0
+
+        return avg_total_loss, None, None, epoch_acc
