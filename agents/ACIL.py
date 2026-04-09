@@ -11,7 +11,7 @@ from agents.base import BaseLearner
 from .analytic.ACIL import ACIL as AnalyticACIL
 from .analytic.utils import set_weight_decay
 from utils.data import Dataloader_from_numpy
-from utils.utils import EarlyStopping, NormDecorrelationLoss
+from utils.utils import EarlyStopping
 from utils.optimizer import set_optimizer, adjust_learning_rate
 from torch.optim import lr_scheduler
 from .analytic.AnalyticLinear import RecursiveLinear
@@ -166,13 +166,9 @@ class ACILLearner(BaseLearner):
     def cross_entropy_epoch_run(self, dataloader, epoch=None, mode='val'):
         total = 0
         correct = 0
-        epoch_total_loss = 0  # 总损失
-        epoch_ce_loss = 0     # 交叉熵损失
-        epoch_decorr_loss = 0 # 解相关损失
+        epoch_total_loss = 0  # 总损失]
         batch_count = 0
-
-        # 初始化解相关损失计算器（如果需要）
-        decorr_criterion = None
+        
         self.ACIL.eval()
 
         for batch_id, (x, y) in enumerate(dataloader):
@@ -188,43 +184,23 @@ class ACILLearner(BaseLearner):
                 # 累加交叉熵损失
                 epoch_ce_loss += ce_loss.item()
 
-                # 计算解相关损失（如果需要）
-                if decorr_criterion is not None:
-                    features = self.model.encoder(x)
-                    _, _, decorr_loss = decorr_criterion(features, outputs, ce_loss)
-                    epoch_decorr_loss += decorr_loss.item()
-                    # 验证模式下，总损失就是交叉熵损失
-                    epoch_total_loss += ce_loss.item()
-                else:
-                    epoch_total_loss += ce_loss.item()
+                epoch_total_loss += ce_loss.item()
 
             # 计算准确率
             prediction = torch.argmax(outputs, dim=1)
             correct += prediction.eq(y).sum().item()
 
                # 计算平均值
-        avg_total_loss = epoch_total_loss / (batch_id+1) 
-        avg_ce_loss = epoch_ce_loss / (batch_id+1)  if batch_count > 0 else 0.0
-        avg_decorr_loss = epoch_decorr_loss / (batch_id+1)  if batch_count > 0 else 0.0
+        avg_total_loss = epoch_total_loss / (batch_id+1) \
         epoch_acc = 100. * (correct / total) if total > 0 else 0.0
 
-        # 根据是否启用解相关损失返回不同的值
-        if decorr_criterion is not None:
-            # 返回4个值：总损失、CE损失、解相关损失、准确率
-            return avg_total_loss, avg_ce_loss, avg_decorr_loss, epoch_acc
-        else:
-            # 返回2个值：总损失、准确率（这种情况下总损失=CE损失）
-            return avg_total_loss, None, None, epoch_acc
+        return avg_total_loss, None, None, epoch_acc
     def cross_entropy_epoch_runforval(self, dataloader, epoch=None, mode='train'):
         total = 0
         correct = 0
         epoch_total_loss = 0  # 总损失
-        epoch_ce_loss = 0     # 交叉熵损失
-        epoch_decorr_loss = 0 # 解相关损失
         batch_count = 0
 
-        # 初始化解相关损失计算器（如果需要）
-        decorr_criterion = None
         self.model.eval()
 
         for batch_id, (x, y) in enumerate(dataloader):
@@ -248,8 +224,6 @@ class ACILLearner(BaseLearner):
 
         # 计算平均值
         avg_total_loss = epoch_total_loss / (batch_id+1) 
-        avg_ce_loss = epoch_ce_loss / (batch_id+1)  if batch_count > 0 else 0.0
-        avg_decorr_loss = epoch_decorr_loss / (batch_id+1)  if batch_count > 0 else 0.0
         epoch_acc = 100. * (correct / total) if total > 0 else 0.0
 
         return avg_total_loss, None, None, epoch_acc
@@ -258,14 +232,8 @@ class ACILLearner(BaseLearner):
         total = 0
         correct = 0
         epoch_total_loss = 0.0  # 统一命名为total_loss
-        epoch_ce_loss = 0.0      # 交叉熵损失
-        epoch_decorr_loss = 0.0  # 解相关损失
         batch_count = 0
 
-        # 初始化解相关损失计算器（如果需要）
-        decorr_criterion = None
-        if self.args.Normdecorr:
-            decorr_criterion = NormDecorrelationLoss(lambda_decorr=self.args.lambda_Normdecorr)
         self.model.train()
 
         for batch_id, (x, y) in enumerate(dataloader):
@@ -278,27 +246,14 @@ class ACILLearner(BaseLearner):
 
             self.optimizer.zero_grad()
             outputs = self.model(x)
-            if decorr_criterion is not None:
-                features = self.model.feature(x)
-                ce_loss = self.criterion(outputs, y)
-                total_loss, ce_loss_val, decorr_loss = decorr_criterion(features, ce_loss)
+         
+            ce_loss = self.criterion(outputs, y)
+            ce_loss.backward()
+            self.optimizer_step(epoch)
 
-                # 反向传播
-                total_loss.backward()
-                self.optimizer_step(epoch)
-
-                # 累加损失
-                epoch_total_loss += total_loss.item()
-                epoch_ce_loss += ce_loss_val.item()
-                epoch_decorr_loss += decorr_loss.item()
-            else:
-                ce_loss = self.criterion(outputs, y)
-                ce_loss.backward()
-                self.optimizer_step(epoch)
-
-                # 累加损失（这种情况下总损失就是CE损失）
-                epoch_total_loss += ce_loss.item()
-                epoch_ce_loss += ce_loss.item()
+            # 累加损失（这种情况下总损失就是CE损失）
+            epoch_total_loss += ce_loss.item()
+            epoch_ce_loss += ce_loss.item()
 
             # 计算准确率
             prediction = torch.argmax(outputs, dim=1)
@@ -307,8 +262,6 @@ class ACILLearner(BaseLearner):
 
         # 计算平均值
         avg_total_loss = epoch_total_loss /  (batch_id+1)  if batch_count > 0 else 0.0
-        avg_ce_loss = epoch_ce_loss /  (batch_id+1)  if batch_count > 0 else 0.0
-        avg_decorr_loss = epoch_decorr_loss /  (batch_id+1)  if batch_count > 0 else 0.0
         epoch_acc = 100. * (correct / total) if total > 0 else 0.0
 
         return avg_total_loss, None, None,epoch_acc
