@@ -18,8 +18,8 @@ if __name__ == "__main__":
     parser.add_argument('--earlystop', dest='earlystop', action='store_true', default=False)
     parser.add_argument('--no-base_train', dest='base_train', action='store_false', default=True)
     parser.add_argument('--Adam', dest='Adam', action='store_true', default=False)
-    parser.add_argument('--Normdecorr', dest='Normdecorr', action='store_true', default=False)
-    parser.add_argument('--lambda_Normdecorr', type=float, default=1e-3)
+    # parser.add_argument('--Normdecorr', dest='Normdecorr', action='store_true', default=False)
+    # parser.add_argument('--lambda_Normdecorr', type=float, default=1e-3)
     args = parser.parse_args()    
    
     # Include unchanged general params
