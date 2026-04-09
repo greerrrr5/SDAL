@@ -181,9 +181,6 @@ class ACILLearner(BaseLearner):
                 outputs = self.ACIL(x)
                 ce_loss = self.criterion(outputs, y)
 
-                # 累加交叉熵损失
-                epoch_ce_loss += ce_loss.item()
-
                 epoch_total_loss += ce_loss.item()
 
             # 计算准确率
@@ -214,8 +211,6 @@ class ACILLearner(BaseLearner):
                 outputs = self.model(x)
                 ce_loss = self.criterion(outputs, y)
 
-                # 累加交叉熵损失
-                epoch_ce_loss += ce_loss.item()
                 epoch_total_loss += ce_loss.item()
 
             # 计算准确率
@@ -253,7 +248,6 @@ class ACILLearner(BaseLearner):
 
             # 累加损失（这种情况下总损失就是CE损失）
             epoch_total_loss += ce_loss.item()
-            epoch_ce_loss += ce_loss.item()
 
             # 计算准确率
             prediction = torch.argmax(outputs, dim=1)
