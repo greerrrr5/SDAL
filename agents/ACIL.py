@@ -188,7 +188,7 @@ class ACILLearner(BaseLearner):
             correct += prediction.eq(y).sum().item()
 
                # 计算平均值
-        avg_total_loss = epoch_total_loss / (batch_id+1) \
+        avg_total_loss = epoch_total_loss / (batch_id+1) 
         epoch_acc = 100. * (correct / total) if total > 0 else 0.0
 
         return avg_total_loss, None, None, epoch_acc
