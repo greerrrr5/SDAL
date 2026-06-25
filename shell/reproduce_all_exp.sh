@@ -1,4 +1,4 @@
-##########################################AnaCP_all_exp.sh###############################################!/bin/bash
+##########################################reproduce_all_exp.sh###############################################!/bin/bash
 timestamp=$(date "+%Y%m%d_%H%M%S")
 # 创建日志目录
 mkdir -p logs
@@ -6,9 +6,9 @@ mkdir -p logs
 log_file="logs/reproduce_all_exp_${timestamp}.log"
 # 运行Python脚本并记录日志
 echo "==== 开始运行: $(date) ====" >> $log_file
-export CUDA_VISIBLE_DEVICE=7;
+export CUDA_VISIBLE_DEVICES=7;
 ###########################################################################################################
-python main_tune.py --data dailysports --encoder CNN  --agent SFT --norm BN >> "$log_file" 2>&1 & wait
+# python main_tune.py --data dailysports --encoder CNN  --agent SFT --norm BN >> "$log_file" 2>&1 & wait
 # python main_tune.py --data dailysports --encoder CNN  --agent SFT --norm LN >> "$log_file" 2>&1 & wait
 # python main_tune.py --data dailysports --encoder CNN  --agent Offline --norm BN >> "$log_file" 2>&1 & wait
 # python main_tune.py --data dailysports --encoder CNN  --agent Offline --norm LN >> "$log_file" 2>&1 & wait
@@ -142,8 +142,8 @@ python main_tune.py --data dailysports --encoder CNN  --agent SFT --norm BN >> "
 
 # python main_tune.py --data wisdm --encoder CNN  --agent SFT --norm BN >> "$log_file" 2>&1 & wait
 # python main_tune.py --data wisdm --encoder CNN  --agent SFT --norm LN >> "$log_file" 2>&1 & wait
-# python main_tune.py --data wisdm --encoder CNN  --agent Offline --norm BN >> "$log_file" 2>&1 & wait
-# python main_tune.py --data wisdm --encoder CNN  --agent Offline --norm LN >> "$log_file" 2>&1 & wait
+python main_tune.py --data wisdm --encoder CNN  --agent Offline --norm BN >> "$log_file" 2>&1 & wait
+python main_tune.py --data wisdm --encoder CNN  --agent Offline --norm LN >> "$log_file" 2>&1 & wait
 # # Regularization
 # python main_tune.py --data wisdm --encoder CNN  --agent SI --norm BN >> "$log_file" 2>&1 & wait
 # python main_tune.py --data wisdm --encoder CNN  --agent SI --norm LN >> "$log_file" 2>&1 & wait
