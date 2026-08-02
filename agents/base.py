@@ -19,7 +19,10 @@ from torch.optim import lr_scheduler
 import copy
 from agents.utils.functions import compute_cls_feature_mean_buffer
 from scipy.linalg import svd, eigh
-
+from utils.utils import save_pickle
+agents_replay = ['ER', 'DER', 'Herding', 'Mnemonics', 'ASER', 'Inversion', 'CLOPS', 'GR', 'ER_Sub', 'FastICARL']
+agents_analytic = ['ACIL', 'SDAL', 'AnaCP', 'DSAL']
+# and self.args.agents in agents_replay
 class BaseLearner(nn.Module, metaclass=abc.ABCMeta):
     def __init__(self, model: nn.Module, args: argparse.Namespace):
 
@@ -56,6 +59,16 @@ class BaseLearner(nn.Module, metaclass=abc.ABCMeta):
         self.learned_classes = []  # Joint ohv labels for all the seen classes
         self.classes_in_task = []  # Joint ohv labels for classes in the current task
 
+        # GPU timer analysis
+        self.cost_stats = {
+            'base_backbone_time': 0.0,
+            'base_analytic_time': 0.0,
+            'incremental_update_times': [],
+            'peak_memories': []
+        }
+        # 临时记录点
+        self._timer_start = None
+        
         if not self.args.early_stop:
             self.args.patience = self.epochs  # Set Early stop patience as # epochs
 
@@ -75,6 +88,12 @@ class BaseLearner(nn.Module, metaclass=abc.ABCMeta):
             y_train: np array of training labels of the current task
 
         """
+        # ##================== GPU 显存测量改造 ==================##
+        if self.args.GPU and torch.cuda.is_available() and self.args.agent in agents_replay:
+            # 在每个新任务开始前，彻底清空并重置 PyTorch 的 GPU 显存峰值跟踪器
+            torch.cuda.reset_peak_memory_stats(self.device)
+        # ##======================================================##
+        
         self.task_now += 1
         self.classes_in_task = list(set(y_train.tolist()))  # labels in order, not original randomized-order labels
         n_new_classes = len(self.classes_in_task)
@@ -133,6 +152,11 @@ class BaseLearner(nn.Module, metaclass=abc.ABCMeta):
 
         self.after_task(x_train, y_train)
 
+        # ##================== GPU 显存测量改造 ==================##
+        if self.args.GPU and self.args.agent in agents_replay:
+            self.record_current_task_peak_memory()
+        # ##======================================================##
+
     @abstractmethod
     def train_epoch(self, dataloader, epoch):
         """
@@ -186,6 +210,9 @@ class BaseLearner(nn.Module, metaclass=abc.ABCMeta):
 
         eval_modes = ['valid', 'test']  # 'valid' is for checking generalization.
         for mode in eval_modes:
+            #- GPU experiment 3 -#
+            if mode == 'test' and self.args.GPU:
+                self.start_gpu_timer()
             if self.verbose:
                 print('\n ======== Evaluate on {} set ========'.format(mode))
             for i in range(self.task_now + 1):
@@ -205,12 +232,27 @@ class BaseLearner(nn.Module, metaclass=abc.ABCMeta):
                 if self.args.agent == 'GR' and self.verbose:
                     eval_mse_loss, eval_kl_loss = self.generator.evaluate(eval_dataloader_i)
                     print('Recons Loss (MAE) == {}, KL Div == {} ;'.format(eval_mse_loss, eval_kl_loss))
-
+            #- GPU experiment 3 -#
+            if mode == 'test' and self.args.GPU:
+                self.stop_and_record_timer(key=None, is_inference=True)
+                
             # Print accuracy matrix of the tasks on this run
             if self.task_now + 1 == self.num_tasks and self.verbose:
                 with np.printoptions(suppress=True):  # Avoid Scientific Notation
                     print('Accuracy matrix of all tasks:')
                     print(self.Acc_tasks[mode])
+                if mode == 'test' and self.args.GPU and self.args.agent in agents_analytic:  # 确保只在全量测试完打包一次，规避 valid 的干扰
+                    cost_data = {
+                        'base_backbone_bp_time': self.base_backbone_time,
+                        'task_0_base_analytic_time': self.incremental_update_times[0],
+                        'avg_recursive_update_time_1_to_T': np.mean(self.incremental_update_times[1:]),
+                        'avg_inference_time_per_eval_cycle': np.mean(self.inference_times),
+                        'max_peak_gpu_memory_mb': np.max(self.peak_memories),
+                        'full_fit_time_array': self.incremental_update_times
+                    }
+                    pkl_name = f'/cost_stats_r{self.run_id}.pkl' if not self.args.tune else f'/cost_stats_{os.getpid()}_r{self.run_id}.pkl'
+                    save_path = self.args.exp_path + pkl_name
+                    save_pickle(cost_data, save_path)
 
         # TODO: ZZ: TSNE visualization for all learned classes.
         if self.tsne and not self.args.tune:
@@ -396,6 +438,63 @@ class BaseLearner(nn.Module, metaclass=abc.ABCMeta):
     def epoch_loss_printer(self, epoch, acc, loss):
         print('Epoch {}/{}: Accuracy = {}, Loss = {}'.format(epoch + 1, self.epochs, acc, loss))
 
+    def start_gpu_timer(self):
+        """统一启动高精度GPU计时"""
+        torch.cuda.synchronize()
+        self._timer_start = torch.cuda.Event(enable_timing=True)
+        timer_end = torch.cuda.Event(enable_timing=True) # 仅用于占位
+        self._timer_start.record()
+
+    def stop_and_record_timer(self, key=None, is_incremental=False, is_inference=False):
+        """停止计时，并自动捕获当前阶段的 GPU 显存峰值"""
+        timer_end = torch.cuda.Event(enable_timing=True)
+        timer_end.record()
+        torch.cuda.synchronize()
+        
+        elapsed_time = self._timer_start.elapsed_time(timer_end) / 1000.0 # 秒
+        peak_mem = torch.cuda.max_memory_allocated(self.args.device) / (1024 ** 2) # MB
+        
+        # 1. 自动记录显存
+        if not hasattr(self, 'peak_memories'): self.peak_memories = []
+        self.peak_memories.append(peak_mem)
+        
+        # 2. 自动分流记录时间
+        if is_incremental:
+            if not hasattr(self, 'incremental_update_times'): self.incremental_update_times = []
+            self.incremental_update_times.append(elapsed_time)
+        elif is_inference:
+            if not hasattr(self, 'inference_times'): self.inference_times = []
+            self.inference_times.append(elapsed_time)
+        else:
+            if not hasattr(self, 'base_backbone_time'): self.base_backbone_time = 0.0
+            setattr(self, key, elapsed_time)
+    def record_current_task_peak_memory(self):
+        """显式捕获并记录当前任务全生命周期（含训练与后处理）的 GPU 显存峰值与时间开销，并实时保存"""
+        if torch.cuda.is_available() and self.args.GPU:
+            torch.cuda.synchronize()
+            # 1. 捕获当前任务的 GPU 显存峰值
+            peak_mem = torch.cuda.max_memory_allocated(self.device) / (1024 ** 2)  # MB
+            
+            if not hasattr(self, 'peak_memories') or self.peak_memories is None:
+                self.peak_memories = []
+            self.peak_memories.append(peak_mem)
+            
+            if self.verbose:
+                print(f"[GPU Memory Tracker] Task {self.task_now} Completed. Peak Memory: {peak_mem:.2f} MB")
+
+            # 2. 实时打包并保存【当前任务】的性能开销数据（防崩溃丢失）
+            current_task_data = {
+                'task_id': self.task_now,
+                'peak_memory_mb': peak_mem,
+            }
+            
+            # 定义当前任务的文件名格式，如: cost_stats_task_0_r0.pkl
+            pkl_name = f'/cost_stats_task_{self.task_now}_r{self.run_id}.pkl' if not self.args.tune else f'/cost_stats_task_{self.task_now}_{os.getpid()}_r{self.run_id}.pkl'
+            save_path = self.args.exp_path + pkl_name
+            
+            save_pickle(current_task_data, save_path)
+            if self.verbose:
+                print(f"[GPU Tracker] Saved current task stats to {save_path}")
 
 class SequentialFineTune(BaseLearner):
     def __init__(self, model, args):

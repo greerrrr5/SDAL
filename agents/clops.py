@@ -10,7 +10,7 @@ from utils.buffer.buffer import Buffer
 from scipy.stats import entropy
 from scipy.special import softmax
 from torch import nn
-
+from agents.base import agents_replay
 
 class CLOPS(BaseLearner):
     """
@@ -76,6 +76,10 @@ class CLOPS(BaseLearner):
                     print("Early stopping")
                 break
         self.after_task(x_train, y_train)
+        # ##================== GPU 显存测量改造 ==================##
+        if self.args.GPU and self.args.agent in agents_replay:
+            self.record_current_task_peak_memory()
+        # ##======================================================##
 
     def train_epoch(self, dataloader, epoch):
         total = 0

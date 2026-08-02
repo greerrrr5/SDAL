@@ -8,7 +8,7 @@ from utils.data import Dataloader_from_numpy
 from utils.utils import EarlyStopping
 from torch.optim import lr_scheduler
 from utils.optimizer import adjust_learning_rate
-
+from agents.base import agents_replay
 
 class GenerativeReplay(BaseLearner):
     """
@@ -43,6 +43,7 @@ class GenerativeReplay(BaseLearner):
         (x_train, y_train), (x_val, y_val), _ = task
 
         self.before_task(y_train)
+        
         train_dataloader = Dataloader_from_numpy(x_train, y_train, self.batch_size, shuffle=True)
         val_dataloader = Dataloader_from_numpy(x_val, y_val, self.batch_size, shuffle=False)
         early_stopping = EarlyStopping(path=self.ckpt_path, patience=self.args.patience, mode='min', verbose=False)
@@ -106,9 +107,12 @@ class GenerativeReplay(BaseLearner):
                 if self.verbose:
                     print("Early stopping")
                 break
-
-
+        
         self.after_task(x_train, y_train)
+        # ##================== GPU 显存测量改造 ==================##
+        if self.args.GPU and self.args.agent in agents_replay:
+            self.record_current_task_peak_memory()
+        # ##======================================================##
 
     def train_epoch(self, dataloader, epoch):
         total = 0

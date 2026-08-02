@@ -15,10 +15,12 @@ data_path = {
     # 'dailysports': content_root + '/data/savedrfft_K_combined_time/DailySports_k1/',
     'grabmyo': content_root + '/data/saved/GRABMyo/',
     # 'grabmyo': content_root + '/data/savedrfft_K_combined_time/GRABMyo_k1/',
-    # 'ninapro': content_root + '/data/saved/Ninapro/',
-    'ninapro': content_root + '/data/savedrfft_K_combined_time/Ninapro_k1_nonorm_2/',
+    'ninapro': content_root + '/data/saved/Ninapro/',
+    # 'ninapro': content_root + '/data/savedrfft_K_combined_time/Ninapro_k1_nonorm_2/',
     'wisdm': content_root + '/data/saved/WISDM/',
     # 'wisdm': content_root + '/data/savedrfft_K_combined_time/WISDM_k1/',
+    'InsectWingbeat': content_root + '/data/saved/InsectWingbeat/',
+    # 'InsectWingbeat': content_root + '/data/savedrfft_K_combined_time/InsectWingbeat_k1/',
     'sines': content_root + '/data/saved/sines/'
     }
 
@@ -29,7 +31,8 @@ input_size_match = {
     'grabmyo': [window_len_grabmyo, input_channels_grabmyo],
     'ninapro': [window_len_ninapro, 12],
     'wisdm': [window_len_wisdm, 3],
-    'sines': [128, 3]
+    'sines': [128, 3],
+    'InsectWingbeat': [301, 22]
     }
 
 
@@ -41,7 +44,8 @@ jitter = {
     'grabmyo': 10,
     'ninapro': 10,
     'wisdm': 10,
-          }
+    'InsectWingbeat': 10,
+    }
 
 # Number of training sample per class
 n_smp_per_cls = {
@@ -52,6 +56,7 @@ n_smp_per_cls = {
     'wisdm': 1000,  # A approximate value, average value is 1074
     'ninapro': None,
     'sines': 500,
+    'InsectWingbeat': 2500,
      }
 
 n_classes = {
@@ -61,6 +66,7 @@ n_classes = {
     'grabmyo': 16,
     'ninapro': 16,
     'wisdm': 18,
+    'InsectWingbeat': 10,
     'sines': 4
     }
 
@@ -72,6 +78,7 @@ n_tasks = {
     'grabmyo': 8,
     'ninapro': 8,
     'wisdm': 9,
+    'InsectWingbeat': 5,
     'sines':2
     }
 
@@ -83,11 +90,12 @@ n_tasks_val = {
     'grabmyo': 3,
     'ninapro': 3,
     'wisdm': 3,
-    'sines':2
+    'sines':2,
+    'InsectWingbeat': 5,
     }
 
 # Number of tasks for experiment
-n_tasks_exp = {k: v if k in ['har', 'uwave', 'sines'] else int(n_tasks[k] - v) for (k, v) in n_tasks_val.items()}
+n_tasks_exp = {k: v if k in ['har', 'uwave', 'sines','InsectWingbeat'] else int(n_tasks[k] - v) for (k, v) in n_tasks_val.items()}
 
 n_classes_per_task = {i: int(n_classes[i] / n_tasks[i]) for i in n_tasks.keys()}
 
@@ -98,6 +106,7 @@ preset_orders = {
     'grabmyo': list(range(16)),
     'ninapro': list(range(40)),
     'wisdm': list(range(18)),
+    'InsectWingbeat': list(range(10)),
     }
 
 

@@ -9,6 +9,7 @@ from torch.optim import lr_scheduler
 from utils.utils import EarlyStopping, NormDecorrelationLoss
 from utils.data import Dataloader_from_numpy
 import os
+from utils.utils import save_pickle
 
 class AnaCPLearner(BaseLearner):
     def __init__(self, model, args):
@@ -36,6 +37,11 @@ class AnaCPLearner(BaseLearner):
     def learn_task(self, task, task_stream):
         (x_train, y_train), (x_val, y_val), _ = task
         self.before_task(y_train)
+        # ##================== GPU 显存测量改造 ==================##
+        if self.args.GPU and torch.cuda.is_available():
+            # 进入新任务前彻底重置显存跟踪，抹平上一任务的残留缓存底噪
+            torch.cuda.reset_peak_memory_stats(self.args.device)
+        # ##======================================================##
     
         if self.task_now == 0:
             self.num_tasks = task_stream.n_tasks
@@ -63,7 +69,9 @@ class AnaCPLearner(BaseLearner):
             else:
                 patience = 1000000
             early_stopping = EarlyStopping(path=self.ckpt_path, patience=patience, mode='min', verbose=False)
-                
+            #- GPU experiment 1 -#
+            if self.args.GPU:
+                self.start_gpu_timer()    
             for epoch in range(self.args.epochs):
                 epoch_loss_train, _,_,epoch_acc_train = self.train_epoch(train_dataloader, epoch=epoch)
                 epoch_loss_val, _,_,epoch_acc_val = self.cross_entropy_epoch_runforval(val_dataloader, 
@@ -79,8 +87,22 @@ class AnaCPLearner(BaseLearner):
                     if self.args.verbose:
                         print("Early stopping")
                     break
+
+            #- GPU experiment 1 -#
+            if self.args.GPU:
+                self.stop_and_record_timer('base_backbone_time')
+                # ##================== 显存测量补丁 1 ==================##
+                if hasattr(self, 'record_current_task_peak_memory'):
+                    self.record_current_task_peak_memory()
+                # ##====================================================##
+            self.model.load_state_dict(torch.load(self.ckpt_path, map_location=self.args.device))
                         
         ##################feature_extraction###################
+        if self.args.GPU and torch.cuda.is_available():
+                torch.cuda.reset_peak_memory_stats(self.args.device)
+        #- GPU experiment 2 -#
+        if self.args.GPU:
+            self.start_gpu_timer()
         all_features, all_labels = [], []
         self.model.eval()
         with torch.no_grad():
@@ -89,12 +111,16 @@ class AnaCPLearner(BaseLearner):
                 feat = self.combined_backbone(inputs)
                 all_features.append(feat.view(feat.size(0), -1).cpu().numpy())
                 all_labels.append(labels.numpy())
-
         X = np.concatenate(all_features, axis=0)
         Y = np.concatenate(all_labels, axis=0)
         # 执行更新
-        self.ana_engine.update(X, Y)
         
+        self.ana_engine.update(X, Y)
+        #- GPU experiment 2 -#
+        if self.args.GPU:
+            self.stop_and_record_timer(key=None, is_incremental=True)
+            if hasattr(self, 'record_current_task_peak_memory'):
+                self.record_current_task_peak_memory()
         print(f"DEBUG: AnaCP Classes Learned so far: {self.all_learned_labels}")
 
         # 保存并结束
@@ -163,8 +189,8 @@ class AnaCPLearner(BaseLearner):
 
         # 初始化解相关损失计算器（如果需要）
         decorr_criterion = None
-        if self.args.Normdecorr:
-            decorr_criterion = NormDecorrelationLoss(lambda_decorr=self.args.lambda_Normdecorr)
+        # if self.args.Normdecorr:
+        #     decorr_criterion = NormDecorrelationLoss(lambda_decorr=self.args.lambda_Normdecorr)
         self.model.train()
 
         for batch_id, (x, y) in enumerate(dataloader):
