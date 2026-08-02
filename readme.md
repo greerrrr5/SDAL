@@ -56,9 +56,6 @@ chmod +x shell/reproduce_all_exp.sh
 nohup shell/reproduce_all_exp.sh &
 
 ```
-
----
-
 ## 📊 Supported Datasets
 
 The framework supports the following time-series:
@@ -68,10 +65,7 @@ The framework supports the following time-series:
 * **DailySports**
 * **GRABMyo**
 * **WISDM**
-
----
-
-
+* **InsectWingbeat**
 
 ## Acknowledgments
 
