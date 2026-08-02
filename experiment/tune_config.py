@@ -113,7 +113,18 @@ config_cl = {'LwF': {'lambda_kd_lwf': tune.grid_search([1, 1e1, 1e2, 1e3, 1e4]),
                       'separate_decay': True, 
                       'label_smoothing': 0, 
                       'momentum': 0.9,
-                      'lambda_Normdecorr': 1e-03, 
+                      'lambda_Normdecorr': 1e-9, 
+                      'buffer_size': 8192, 
+                      'lambda_0': 1e-3,
+                      'lambda_1': 1e-5,
+                     },
+             # SDAL_spectral
+             'SDAL_spectral': {
+                      'gamma': 1e-1, 
+                      'separate_decay': True, 
+                      'label_smoothing': 0, 
+                      'momentum': 0.9,
+                      'lambda_Normdecorr': 1e-9, 
                       'buffer_size': 8192, 
                       'lambda_0': 1e-3,
                       'lambda_1': 1e-5,
@@ -135,7 +146,7 @@ config_cl = {'LwF': {'lambda_kd_lwf': tune.grid_search([1, 1e1, 1e2, 1e3, 1e4]),
                       'momentum': 0.9,
                      },
              'AnaCP': {
-                      'ana_d': 500,
+                      'ana_d': 5000,
                       'ana_reg': 1e2,
                       'ana_heads': 3,
                       'ana_samples': 256,
@@ -148,6 +159,34 @@ config_cl = {'LwF': {'lambda_kd_lwf': tune.grid_search([1, 1e1, 1e2, 1e3, 1e4]),
                      'lambda_decorr': 1e-3,
                      'lambda_Normdecorr': 1e-6
                      },
+             'Rocket': {
+                      'buffer_size': 8192,
+                      'gamma': 1e-1,
+                      'separate_decay': True,
+                      'label_smoothing': 0,
+                      'momentum': 0.9,
+                      'lambda_0': 1e-3,
+                      'lambda_1': 1e-5,
+                     },
+             'MiniRocket': {
+                      'num_kernels': 500,
+                      'buffer_size': 8192,
+                      'gamma': 1e-1,
+                      'separate_decay': True,
+                      'label_smoothing': 0,
+                      'momentum': 0.9,
+                      'lambda_0': 1e-3,
+                      'lambda_1': 1e-5,
+                     },
+             'RDAL': {
+                  'buffer_size': 8192,
+                  'gamma': 1e-1, 
+                  'separate_decay': True, 
+                  'label_smoothing': 0, 
+                  'momentum': 0.9,
+                  'lambda_0': 1e-3,
+                  'lambda_1': 1e-5,
+                 },
              }
 
 
@@ -164,6 +203,8 @@ def set_dropout(data):
         dropout = 0.3
     # added by greer
     elif data == 'ninapro':
+        dropout = 0.3
+    elif data == 'InsectWingbeat':
         dropout = 0.3
     else:
         raise ValueError("No such dataset")
@@ -190,20 +231,40 @@ def modify_config_accordingly(args, config_generic, config_model, config_cl):
     if args.data == 'har':
         if args.agent == 'DT2W':
             config_cl[args.agent]['buffer_size'] = tune.grid_search([1e-1, 1e-2])  # 1e-3 never be the best
-        if args.agent in ['SDAL']:
-            config_cl[args.agent]['gamma'] = 1e-1 if args.norm == 'BN' else 1
-            config_cl[args.agent]['buffer_size'] = 1024 if args.norm == 'BN' else 512
+        if args.agent in ['SDAL','SDAL_spectral']:
+            # 06-28
+            config_cl[args.agent]['buffer_size'] = 1024
             config_cl[args.agent]['lambda_Normdecorr'] = 1e-6 if args.norm == 'BN' else 1e-12
+
+            # for replay
+            # config_cl[args.agent]['buffer_size'] = 512
+            # config_cl[args.agent]['lambda_Normdecorr'] = 1e-6 if args.norm == 'BN' else 1e-12
+            
+        if args.agent in ['Rocket']:
+            config_cl[args.agent]['num_kernels'] = 84
+        if args.agent in ['MiniRocket']:
+            config_cl[args.agent]['num_kernels'] = 150
+            
             
     # UWave
     if args.data == 'uwave':
         args.input_norm = 'IN'
         if args.agent == 'DT2W':
             config_cl[args.agent]['lambda_kd_fmap'] = tune.grid_search([1e-2, 3e-3, 1e-3])
-        if args.agent in ['SDAL']:
+        if args.agent in ['SDAL','SDAL_spectral']:
             config_cl[args.agent]['gamma']=1e-2 if args.norm == 'BN' else 1
             config_cl[args.agent]['buffer_size'] = 12288
             config_cl[args.agent]['lambda_Normdecorr'] = 1e-6
+            
+            # for replay
+            # config_cl[args.agent]['gamma']=1e-2 if args.norm == 'BN' else 1
+            # config_cl[args.agent]['buffer_size'] = 512
+            # config_cl[args.agent]['lambda_Normdecorr'] = 1e-6
+        if args.agent in ['Rocket']:
+            config_cl[args.agent]['num_kernels'] = 84
+        if args.agent in ['MiniRocket']:
+            config_cl[args.agent]['num_kernels'] = 170
+
             
     # Dailysports
     if args.data == 'dailysports':
@@ -213,10 +274,19 @@ def modify_config_accordingly(args, config_generic, config_model, config_cl):
         if args.agent == 'DT2W':
             config_cl[args.agent]['adaptive_weight'] = tune.grid_search([False])
             
-        if args.agent in ['SDAL']:
+        if args.agent in ['SDAL','SDAL_spectral']:
             config_cl[args.agent]['gamma'] = 1
             config_cl[args.agent]['buffer_size'] = 1024
             config_cl[args.agent]['lambda_Normdecorr'] = 1e-9
+            
+            # for replay
+            # config_cl[args.agent]['gamma'] = 1
+            # config_cl[args.agent]['buffer_size'] = 512
+            # config_cl[args.agent]['lambda_Normdecorr'] = 1e-9
+        if args.agent in ['Rocket']:
+            config_cl[args.agent]['num_kernels'] = 84
+        if args.agent in ['MiniRocket']:
+            config_cl[args.agent]['num_kernels'] = 128
 
     # GRABMyo
     if 'grabmyo' in args.data:
@@ -226,12 +296,20 @@ def modify_config_accordingly(args, config_generic, config_model, config_cl):
         if args.agent == 'MAS':
             config_cl[args.agent]['lambda_impt'] = tune.grid_search([1, 10, 1e2, 1e3])  # 1e4 never be the best
  
-        if args.agent in ['SDAL']:
-            config_cl[args.agent]['gamma'] = 1e-1 if args.norm == 'BN' else 1  
-            config_cl[args.agent]['lambda_Normdecorr'] = 1e-10 
-            config_cl[args.agent]['buffer_size'] = 12288
+        if args.agent in ['SDAL','SDAL_spectral']:
+
+            # 06-28
+            config_cl[args.agent]['lambda_Normdecorr'] = 1e-9
+
+            # for replay
+            # config_cl[args.agent]['lambda_Normdecorr'] = 1e-12
+            # config_cl[args.agent]['buffer_size'] = 512
+        if args.agent in ['Rocket']:
+            config_cl[args.agent]['num_kernels'] = 84
+        if args.agent in ['MiniRocket']:
+            config_cl[args.agent]['num_kernels'] = 128
     
-    if args.agent in ['Inversion', 'Mnemonics','SDAL', 'DSAL', 'AnaCP', 'KAC','ACIL']:
+    if args.agent in ['Inversion', 'Mnemonics','SDAL', 'DSAL', 'AnaCP', 'KAC','ACIL','RDAL','SDAL_spectral']:
         config_generic['lradj'] = 'TST'  # experiments showed 'TST' is always the best. Set it directly to reduce grid.
 
     if args.agent == 'Inversion':
@@ -245,10 +323,21 @@ def modify_config_accordingly(args, config_generic, config_model, config_cl):
             config_cl[args.agent]['aser_k'] = tune.grid_search([3, 5])
             config_cl[args.agent]['aser_n_smp_cls'] = tune.grid_search([2, 4, 8, 12])  # Tried with 2, never be the best
             
-        if args.agent in ['SDAL']:
+        if args.agent in ['SDAL','SDAL_spectral']:
             config_cl[args.agent]['lambda_Normdecorr'] = 1e-10 if args.norm == 'BN' else 1e-12
             config_cl[args.agent]['buffer_size'] = 12288
-        
+            
+            # for replay
+            # config_cl[args.agent]['lambda_Normdecorr'] = 1e-15 
+            # config_cl[args.agent]['buffer_size'] = 512
+        if args.agent in ['Rocket']:
+            config_cl[args.agent]['num_kernels'] = 84
+        if args.agent in ['MiniRocket']:
+            config_cl[args.agent]['num_kernels'] = 128
+    # InsectWingbeat
+    if args.data == 'InsectWingbeat':
+        if args.agent in ['SDAL']:
+            config_cl[args.agent]['lambda_Normdecorr'] = 1e-12
     if args.agent == 'GR':
         args.runs_val = 1  # Hyper params is trivial for GR's performance. Set to 1 to speed up.
 

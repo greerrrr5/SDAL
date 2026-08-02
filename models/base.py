@@ -90,11 +90,7 @@ def setup_model(args):
     n_offline_base_nodes = get_num_classes(args)
     if args.agent == 'Offline':
         n_nodes = n_offline_base_nodes
-    elif args.agent == 'ACIL':
-        n_nodes = n_classes_per_task[data]
-        print(f"[WARNING] Using default n_classes_per_task for ACIL: {n_nodes}")
     else:
-        # 其他增量学习算法使用原来的逻辑
         n_nodes = n_classes_per_task[data]
     return Model(encoder=args.encoder,
                  head=args.head,

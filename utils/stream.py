@@ -21,7 +21,7 @@ class IncrementalTaskStream(object):
         elif self.split == 'val':
             start, end = 0, n_tasks_val[data]
         elif self.split == 'exp':
-            start = 0 if n_tasks[self.data] < 5 else n_tasks_val[data]
+            start = 0 if n_tasks[self.data] <= 5 else n_tasks_val[data]
             end = n_tasks[data]
         else:
             raise ValueError("Incorrect task stream split")

@@ -194,7 +194,7 @@ def tune_and_experiment_multiple_runs(args):
         print('\n ######## Run {}, cls_order :{} ########'.format(run, cls_order))
 
         # 下列算法不进行调参
-        if args.agent in ['SDAL', 'DSAL', 'AnaCP', 'KAC', 'ACIL']:
+        if args.agent in ['SDAL', 'DSAL', 'AnaCP', 'KAC', 'ACIL','RDAL','Rocket','MiniRocket','SDAL_spectral']:
             args.en_ray = False
         
         # Tune on the val tasks
@@ -243,7 +243,7 @@ def tune_and_experiment_multiple_runs(args):
             # ===== 任务循环：逐任务训练和评估 =====
             # 从 utils 中导入不同数据集的任务数设定
             from utils.setup_elements import n_tasks_exp
-            n_tasks_exp = n_tasks_exp[args.data]
+            n_tasks_exp = n_tasks_exp[args.data]  
             for i in range(n_tasks_exp):
                 task = task_stream.tasks[i]# 获取当前任务
                 if args.agent in ['AnaCP']:
