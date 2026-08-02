@@ -2,13 +2,14 @@
 
 This repository contains the official implementation of the **SDAL** method. The framework and environmental configurations are built upon the [TSCIL](https://github.com/zqiao11/TSCIL) project.
 
----
+The overall architecture of SDAL is illustrated below:
+
+![SDAL Framework](plot/SDAL.png)
 
 ## 🛠 Environment Setup
 
 The environment requirements are consistent with the [TSCIL](https://github.com/zqiao11/TSCIL) framework. Please ensure you have the necessary dependencies installed.
 
----
 
 ## 📂 Data Configuration
 
@@ -25,10 +26,6 @@ For reproducing other algorithms (including AnaCP and DSAL), please use the stan
 
 * **Path:** `/data/saved/`
 
-  
-
-
----
 
 ## 🚀 Running Experiments
 
