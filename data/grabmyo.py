@@ -14,7 +14,7 @@ from fft_func import *
 # N_samples per class: 43 * 7 * n_windows
 
 # physionet_root = '/home/qzz/Datasets/MTS-datasets/physionet.org/files/'
-physionet_root = '/home/liujiali/dataset/physionet.org/files/'
+physionet_root = '/data/liujiali/dataset/physionet.org/files/'
 data_dir = physionet_root + 'grabmyo/'
 
 DOWNSAMPLE = True
@@ -218,52 +218,27 @@ def find_optimal_k_for_grabmyo():
     return best_k
 
 if __name__ == "__main__":
-    #################################################FFT分解重构################################################
-    # optimal_k = find_optimal_k_for_grabmyo()
-    # process_grabmyo_with_fft(k_components=2)
-    ###################################################频域输入#################################################
-    # trainX, trainy = extract_samples_with_sliding_windows(window_len_grabmyo, stride, group=GROUP, resampling=DOWNSAMPLE)
-    # trainX_freq = to_freq_domain(trainX, k_ratio=1)
-    # trainX, testX, trainy, testy = train_test_split(trainX_freq, trainy, test_size=0.25, random_state=0, stratify=trainy)
-
-    # ## Save signals to file
-    # path = './savedrfft_K/GRABMyo_k1/'
     ################################################频域、时域time拼接输入###########################################
-    # trainX, trainy = extract_samples_with_sliding_windows(window_len_grabmyo, stride, group=GROUP, resampling=DOWNSAMPLE)
-    # trainX_concat = concat_time_freq(trainX, k_ratio=1,norm = False)
-    # trainX, testX, trainy, testy = train_test_split(trainX_concat, trainy, test_size=0.25, random_state=0, stratify=trainy)
-
-    # ## Save signals to file
-    # path = './savedrfft_K_combined_time/GRABMyo_k1_winlen32_nolap/'
-    ################################################频域、时域\一阶差分频域 time拼接输入###########################################
     trainX, trainy = extract_samples_with_sliding_windows(window_len_grabmyo, stride, group=GROUP, resampling=DOWNSAMPLE)
-    trainX_orgin, testX_origin, trainy, testy = train_test_split(trainX, trainy, test_size=0.25, random_state=0, stratify=trainy)
-    trainX = concat_time_freq_difffreq(trainX_orgin, k_ratio=1,norm = True)
-    testX = concat_time_freq_difffreq(testX_origin, k_ratio=1,norm = True)
-    path = './savedrfft_K_v2_combined_time/GRABMYO_k1/'
-    ################################################频域、时域channel拼接输入###########################################
-    # trainX, trainy = extract_samples_with_sliding_windows(window_len_grabmyo, stride, group=GROUP, resampling=DOWNSAMPLE)
-    # trainX_concat = concat_time_freq_channel(trainX, k_ratio=1)
-    # trainX, testX, trainy, testy = train_test_split(trainX_concat, trainy, test_size=0.25, random_state=0, stratify=trainy)
+    trainX_concat = concat_time_freq(trainX, k_ratio=1,norm = True)
+    trainX, testX, trainy, testy = train_test_split(trainX_concat, trainy, test_size=0.25, random_state=0, stratify=trainy)
 
-    # ## Save signals to file
-    # path = './savedrfft_K_combined_freq/GRABMyo_k1/'
-    ################################################频域、时域stftchannel拼接输入###########################################
-    # trainX, trainy = extract_samples_with_sliding_windows(window_len_grabmyo, stride, group=GROUP, resampling=DOWNSAMPLE)
-    # trainX_concat = concat_time_freq_channel_stft(trainX, k_ratio=1)
-    # trainX, testX, trainy, testy = train_test_split(trainX_concat, trainy, test_size=0.25, random_state=0, stratify=trainy)
-
-    # ## Save signals to file
-    # path = './savedstft_K/GRABMyo_k1/'
+    ## Save signals to file
+    path = './savedrfft_K_combined_time/GRABMyo_k1/'
     ################################################origin时域输入##############################################
     # trainX, trainy = extract_samples_with_sliding_windows(window_len_grabmyo, stride, group=GROUP, resampling=DOWNSAMPLE)
     # trainX, testX, trainy, testy = train_test_split(trainX, trainy, test_size=0.25, random_state=0, stratify=trainy)
 
     # ## Save signals to file
     # path = './saved/GRABMyo/'
-
-
     ###########################################################################################################
+    # print("\n" + "="*50)
+    # print(f"🚀 [grabmyo 最终数据集维度报告]")
+    # print(f"--> 最终训练集特征 (trainX) 维度: {trainX.shape}  (样本数, 时频总长度, 通道数)")
+    # print(f"--> 最终训练集标签 (trainy) 维度: {trainy.shape}")
+    # print(f"--> 最终测试集特征 (testX)  维度: {testX.shape}  (样本数, 时频总长度, 通道数)")
+    # print(f"--> 最终测试集标签 (testy)  维度: {testy.shape}")
+    # print("="*50 + "\n")
     if not os.path.exists(path):
         os.makedirs(path)
 

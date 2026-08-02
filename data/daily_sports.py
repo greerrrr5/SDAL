@@ -45,7 +45,7 @@ def load_act(path, subjects):
 
 
 def load_dataset(subjects):
-    prefix = '/home/liujiali/dataset/DailySports/data/'
+    prefix = '/data/liujiali/dataset/DailySports/data/'
     # prefix = '/home/qzz/Datasets/MTS-datasets/DailySports/'
     data = []
     states = []
@@ -189,24 +189,6 @@ def process_dailysports_with_different_k():
             print(f"❌ k={k} 处理失败: {e}")
             
 if __name__ == "__main__":
-    #################################################FFT分解重构################################################
-    # process_dailysports_with_different_k()
-    # process_dailysports_with_fft(k_components=3)
-
-    ###################################################频域输入#################################################
-    # # train test split
-    # # trainX, trainy = load_dataset([1, 2, 3, 4, 5, 6])
-    # # testX, testy = load_dataset([7, 8])
-    # # Balanced train test split: all subjects
-    
-    # trainX, trainy, train_sub_label = load_dataset([1, 2, 3, 4, 5, 6, 7, 8])
-    # trainX_freq = to_freq_domain(trainX, k_ratio=1)
-    # # trainX, testX, trainy, testy = train_test_split(trainX, trainy, test_size=0.25, random_state=0, stratify=trainy)
-    # trainX, testX, trainy, testy, train_sub_label, test_sub_label = train_test_split(trainX_freq, trainy, train_sub_label,
-    #                                                                                  test_size=0.25, random_state=0,
-    #                                                                                  stratify=trainy)
-    # # Save signals to file
-    # path = './savedrfft_K/DailySports_k1/'
     ################################################频域、时域time拼接输入###########################################
     # train test split
     # trainX, trainy = load_dataset([1, 2, 3, 4, 5, 6])
@@ -220,32 +202,6 @@ if __name__ == "__main__":
                                                                                      stratify=trainy)
     # Save signals to file
     path = './savedrfft_K_combined_time/DailySports_k1/'
-        ################################################频域、时域channel拼接输入###########################################
-    # # train test split
-    # # trainX, trainy = load_dataset([1, 2, 3, 4, 5, 6])
-    # # testX, testy = load_dataset([7, 8])
-    # # Balanced train test split: all subjects
-    # trainX, trainy, train_sub_label = load_dataset([1, 2, 3, 4, 5, 6, 7, 8])
-    # trainX_concat = concat_time_freq_channel(trainX, k_ratio=1)
-    # # trainX, testX, trainy, testy = train_test_split(trainX, trainy, test_size=0.25, random_state=0, stratify=trainy)
-    # trainX, testX, trainy, testy, train_sub_label, test_sub_label = train_test_split(trainX_concat, trainy, train_sub_label,
-    #                                                                                  test_size=0.25, random_state=0,
-    #                                                                                  stratify=trainy)
-    # # Save signals to file
-    # path = './savedrfft_K_combined_freq/DailySports_k1/'
-    ################################################频域、时域STFTchannel拼接输入###########################################
-    # # train test split
-    # # trainX, trainy = load_dataset([1, 2, 3, 4, 5, 6])
-    # # testX, testy = load_dataset([7, 8])
-    # # Balanced train test split: all subjects
-    # trainX, trainy, train_sub_label = load_dataset([1, 2, 3, 4, 5, 6, 7, 8])
-    # trainX_concat = concat_time_freq_channel_stft(trainX, k_ratio=1)
-    # # trainX, testX, trainy, testy = train_test_split(trainX, trainy, test_size=0.25, random_state=0, stratify=trainy)
-    # trainX, testX, trainy, testy, train_sub_label, test_sub_label = train_test_split(trainX_concat, trainy, train_sub_label,
-    #                                                                                  test_size=0.25, random_state=0,
-    #                                                                                  stratify=trainy)
-    # # Save signals to file
-    # path = './savedstft_K/DailySports_k1/'
     ################################################origin时域输入##############################################
     # # train test split
     ## trainX, trainy = load_dataset([1, 2, 3, 4, 5, 6])
@@ -261,6 +217,15 @@ if __name__ == "__main__":
     # path = './saved/DailySports/'
     
     ###########################################################################################################
+    # print("\n" + "="*50)
+    # print(f"🚀 [dailysports 最终数据集维度报告]")
+    # print(f"--> 最终训练集特征 (trainX) 维度: {trainX.shape}  (样本数, 时频总长度, 通道数)")
+    # print(f"--> 最终训练集标签 (trainy) 维度: {trainy.shape}")
+    # print(f"--> 最终测试集特征 (testX)  维度: {testX.shape}  (样本数, 时频总长度, 通道数)")
+    # print(f"--> 最终测试集标签 (testy)  维度: {testy.shape}")
+    # print(f"--> 最终val 维度: {train_sub_label.shape}  (样本数, 时频总长度, 通道数)")
+    # print(f"--> 最终val 维度: {test_sub_label.shape}")
+    # print("="*50 + "\n")
     if not os.path.exists(path):
         os.makedirs(path)
 
