@@ -7,6 +7,7 @@ from sklearn.model_selection import train_test_split
 from scipy.io.arff import loadarff
 from sklearn.preprocessing import StandardScaler
 from fft_func import *
+
 # https://github.com/zhihanyue/ts2vec/datautils
 def load_UEA(dataset):
     train_path = os.path.join(UEA_SOURCE, dataset, dataset + "_TRAIN.arff")
