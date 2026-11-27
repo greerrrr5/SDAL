@@ -10,6 +10,16 @@ The overall architecture of SDAL is illustrated below:
 
 The environment requirements are consistent with the [TSCIL](https://github.com/zqiao11/TSCIL) framework. Please ensure you have the necessary dependencies installed.
 
+## 📊 Supported Datasets
+
+The framework supports the following time-series:
+
+* **UCI-HAR**
+* **UWave**
+* **DailySports**
+* **GRABMyo**
+* **WISDM**
+* **InsectWingbeat**
 
 ## 📂 Data Configuration
 
@@ -56,16 +66,6 @@ chmod +x shell/reproduce_all_exp.sh
 nohup shell/reproduce_all_exp.sh &
 
 ```
-## 📊 Supported Datasets
-
-The framework supports the following time-series:
-
-* **UCI-HAR**
-* **UWave**
-* **DailySports**
-* **GRABMyo**
-* **WISDM**
-* **InsectWingbeat**
 
 ## Acknowledgments
 
