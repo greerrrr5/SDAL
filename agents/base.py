@@ -22,7 +22,7 @@ from scipy.linalg import svd, eigh
 from utils.utils import save_pickle
 agents_replay = ['ER', 'DER', 'Herding', 'Mnemonics', 'ASER', 'Inversion', 'CLOPS', 'GR', 'ER_Sub', 'FastICARL']
 agents_analytic = ['ACIL', 'SDAL', 'AnaCP', 'DSAL']
-# and self.args.agents in agents_replay
+
 class BaseLearner(nn.Module, metaclass=abc.ABCMeta):
     def __init__(self, model: nn.Module, args: argparse.Namespace):
 
