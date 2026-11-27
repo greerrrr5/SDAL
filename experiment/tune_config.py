@@ -152,9 +152,6 @@ config_cl = {'LwF': {'lambda_kd_lwf': tune.grid_search([1, 1e1, 1e2, 1e3, 1e4]),
                       'ana_samples': 256,
                       'shared_cov': True,
                      },
-             'KAC': {
-                     'num_grids': 8,
-                     },
              'SFT': {
                      'lambda_decorr': 1e-3,
                      'lambda_Normdecorr': 1e-6
@@ -309,7 +306,7 @@ def modify_config_accordingly(args, config_generic, config_model, config_cl):
         if args.agent in ['MiniRocket']:
             config_cl[args.agent]['num_kernels'] = 128
     
-    if args.agent in ['Inversion', 'Mnemonics','SDAL', 'DSAL', 'AnaCP', 'KAC','ACIL','RDAL','SDAL_spectral']:
+    if args.agent in ['Inversion', 'Mnemonics','SDAL', 'DSAL', 'AnaCP','ACIL','RDAL','SDAL_spectral']:
         config_generic['lradj'] = 'TST'  # experiments showed 'TST' is always the best. Set it directly to reduce grid.
 
     if args.agent == 'Inversion':

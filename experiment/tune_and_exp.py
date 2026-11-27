@@ -194,7 +194,7 @@ def tune_and_experiment_multiple_runs(args):
         print('\n ######## Run {}, cls_order :{} ########'.format(run, cls_order))
 
         # 下列算法不进行调参
-        if args.agent in ['SDAL', 'DSAL', 'AnaCP', 'KAC', 'ACIL','RDAL','Rocket','MiniRocket','SDAL_spectral']:
+        if args.agent in ['SDAL', 'DSAL', 'AnaCP', 'ACIL','RDAL','Rocket','MiniRocket','SDAL_spectral']:
             args.en_ray = False
         
         # Tune on the val tasks

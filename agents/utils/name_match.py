@@ -15,14 +15,13 @@ from agents.gr import GenerativeReplay
 from agents.er_sub import ER_on_Subject
 from agents.fast_icarl import FastICARL
 from agents.DSAL import DSALLearner
-from agents.KAC import KACLearner
 from agents.AnaCP import AnaCPLearner
 from agents.SDAL import SDALLearner
 from agents.ACIL import ACILLearner
 from agents.Rocket_RDAL import RocketLearner
 from agents.MiniRocket_RDAL import MiniRocketLearner
 from agents.RDAL import RDALLearner
-from agents.SDAL_spectral import SDAL_spectralLearner
+# from agents.SDAL_spectral import SDAL_spectralLearner
 agents = {'SFT': SequentialFineTune,
           'ER': ExperienceReplay,
           'ER_Sub': ER_on_Subject,
@@ -40,14 +39,13 @@ agents = {'SFT': SequentialFineTune,
           'GR': GenerativeReplay,
           'FastICARL': FastICARL,
           'DSAL': DSALLearner,
-          'KAC':KACLearner,
           'AnaCP':AnaCPLearner,
           'SDAL': SDALLearner,
           'ACIL':ACILLearner,
           'Rocket':RocketLearner,
           'MiniRocket': MiniRocketLearner,
           'RDAL': RDALLearner,
-          'SDAL_spectral': SDAL_spectralLearner,
+          # 'SDAL_spectral': SDAL_spectralLearner,
           }
 
 agents_replay = ['ER', 'DER', 'Herding', 'Mnemonics', 'ASER', 'Inversion', 'CLOPS', 'GR', 'ER_Sub', 'FastICARL']
