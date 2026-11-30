@@ -97,12 +97,6 @@ class RecursiveLinear(AnalyticLinear):
         R = torch.eye(self.weight.shape[0], **factory_kwargs) / self.gamma
         self.register_buffer("R", R)
 
-        # # ==================== DEBUG START ====================
-        # # 你的 K 矩阵初始化
-        # self.register_buffer("K_debug", torch.eye(self.weight.shape[0], **factory_kwargs) * self.gamma)
-        # self.debug_count = 0 
-        # # ===================== DEBUG END =====================
-
     @torch.no_grad()
     def fit(self, X: torch.Tensor, Y: torch.Tensor) -> None:
         X, Y = X.to(self.weight), Y.to(self.weight)
@@ -122,47 +116,7 @@ class RecursiveLinear(AnalyticLinear):
         # ACIL 原有逻辑
         K_small = torch.inverse(torch.eye(X.shape[0]).to(X) + X @ self.R @ X.T)
         self.R -= self.R @ X.T @ K_small @ X @ self.R
-        
-        # # ==================== DEBUG START ====================
-        # # 1. 更新你的 K 矩阵
-        # self.K_debug += X.T @ X
-        # # 2. 保存当前状态
-        # self.save_debug_matrices()
-        # # ===================== DEBUG END =====================
-
         self.weight += self.R @ X.T @ (Y - X @ self.weight)
-
-    # ==================== DEBUG METHODS ====================
-    # def save_debug_matrices(self):
-    #     """保存 R 和 K 到绝对路径文件"""
-    #     import os
-    #     # 修改为你指定的绝对路径
-    #     base_dir = "/data/liujiali/Documents/gitLib/TSCIL/"
-    #     save_path = os.path.join(base_dir, "debug_matrices")
-        
-    #     # 确保目录存在（如果父目录不存在也会递归创建）
-    #     if not os.path.exists(save_path):
-    #         os.makedirs(save_path, exist_ok=True)
-            
-    #     # 使用 .cpu() 避免占用显存，保存 R 和 K_debug
-    #     state = {
-    #         "R": self.R.detach().cpu(),
-    #         "K": self.K_debug.detach().cpu(),
-    #         "iter": self.debug_count
-    #     }
-        
-    #     # 生成完整文件路径
-    #     file_name = f"matrix_step_{self.debug_count}.pt"
-    #     full_file_path = os.path.join(save_path, file_name)
-        
-    #     torch.save(state, full_file_path)
-        
-    #     # 可选：打印日志确认保存位置（只在第一次保存时打印，避免刷屏）
-    #     if self.debug_count == 0:
-    #         print(f"Debug matrices will be saved to: {full_file_path}")
-            
-    #     self.debug_count += 1
-    # =======================================================
 
 class DualDomainRecursiveLinear(AnalyticLinear):
     def __init__(self, in_features, gamma=1e-1, lambda_0=1.0, lambda_1=1.0, bias=False, device=None, dtype=torch.double):
