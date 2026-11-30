@@ -4,7 +4,6 @@ from models.classifier import SingleHead, CosineLinear, SplitCosineLinear
 from utils.setup_elements import input_size_match, n_classes_per_task, get_num_classes
 from models.encoders import CNNEncoder, TSTEncoder
 from models.utils import TransposedInstanceNorm1d
-from models.acil_models.__init__ import load_backbone
 import torch.nn.functional as F
 
         

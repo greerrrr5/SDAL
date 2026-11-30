@@ -25,6 +25,7 @@ The framework supports the following time-series:
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 
+
 ## 📂 Data Configuration
 
 The project utilizes two main data sources depending on the algorithm being executed. You must manually toggle the data path in `utils/setup_elements.py` before running the experiments. And `/data` can be downloaded in [Google Drive](https://drive.google.com/drive/folders/1kylh_VRsJI7qKYf0NVRzsm4U9o1dbWrB?usp=sharing).
