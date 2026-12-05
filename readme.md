@@ -1,9 +1,9 @@
 <a name="readme-top"></a>
-# SDAL
+# Spectral-Regulated Dual-Domain Analytic Learning for Time-Series Class-Incremental Learning
 
-This repository contains the official implementation of the **SDAL** method. The framework and environmental configurations are built upon the [TSCIL](https://github.com/zqiao11/TSCIL) project.
+Official PyTorch implementation of **[SDAL](https://doi.org/10.1145/3862856)**, accepted by ACM Transactions on Knowledge Discovery from Data (TKDD). Built upon the [TSCIL](https://github.com/zqiao11/TSCIL) benchmark framework, this repository provides a strictly replay-free, analytic continual learning solution for non-stationary time-series data, integrating Time-Frequency Representational Expansion (TFRE), Covariance Conditioning Regularization (CCR), and Recursive Discriminative Analytic Learning (RDAL) with Ray Tune hyperparameter optimization.
 
-The overall architecture of SDAL is illustrated below:
+The overall architecture of **[SDAL](https://doi.org/10.1145/3862856)** is illustrated below:
 
 ![SDAL Framework](plot/SDAL.png)
 
@@ -32,7 +32,7 @@ The project utilizes two main data sources depending on the algorithm being exec
 
 ### 1. Data Path for SDAL
 
-For our proposed **SDAL** method, please use the combined time-frequency data:
+For our proposed **[SDAL](https://doi.org/10.1145/3862856)** method, please use the combined time-frequency data:
 
 * **Path:** `/data/savedrfft_K_combined_time/`
 * **Processing Note:** The data for SDAL can be processed using the functions defined in `fft_func.py`. The specific implementation and transformation logic are integrated within the individual data processing scripts in `data/` for each dataset.
@@ -48,7 +48,7 @@ For reproducing other algorithms (including AnaCP and DSAL), please use the stan
 
 ### 1. Proposed Method: SDAL
 
-To run the experiments for the SDAL method:
+To run the experiments for the **[SDAL](https://doi.org/10.1145/3862856)** method:
 
 1. Open `utils/setup_elements.py`.
 2. Ensure the `data_path` dictionary points to the `/data/savedrfft_K_combined_time/` directories (uncomment the corresponding lines).
@@ -79,6 +79,26 @@ nohup shell/reproduce_all_exp.sh &
 ## Acknowledgments
 
 This code is based on the open-source [TSCIL](https://github.com/zqiao11/TSCIL) repository. We thank the authors for their contribution to the community.
+
+## Citation
+
+```
+@article{10.1145/3862856,
+author = {Liu, Jiali and Gao, Zijian and Zhang, Xinran and Yang, Cheng and Liu, Xuan and Xu, Kele and Li, Zhiwei},
+title = {Spectral-Regulated Dual-Domain Analytic Learning for Time-Series Class-Incremental Learning},
+year = {2026},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+issn = {1556-4681},
+url = {https://doi.org/10.1145/3862856},
+doi = {10.1145/3862856},
+abstract = {The effective management of evolving data streams necessitates Time-Series Class-Incremental Learning (TSCIL), yet existing paradigms struggle to balance computational efficiency against the challenges posed by data non-stationarity. While replay-free Analytic Learning (AL) offers a non-gradient alternative for recursive knowledge accumulation, its efficacy is constrained by an inherent rigidity in representational plasticity. Unlike iterative optimization, AL-based solvers typically operate within a static feature space, making them susceptible to representation collapse and numerical ill-conditioning under the stochastic drift of temporal signals. To address these vulnerabilities, we propose SDAL, a decoupled stability-centric framework for robust analytical stream learning. Recognizing that the limited plasticity of AL requires a more expressive data foundation, we introduce Time-Frequency Dual-Domain Representational Expansion (TFRE). By projecting raw sequences into a high-dimensional joint space of temporal transients and spectral periodicities, TFRE enriches the original representational primitives to mitigate inter-class manifold overlaps. To maintain mathematical integrity, we implement Covariance-Corrected Spectral Regularization (CCR), which stabilizes the closed-form update by imposing structural constraints on the feature covariance matrix, thereby suppressing numerical divergence. Furthermore, we develop Recursive Discriminant Analytic Learning (RDAL) to explicitly maximize class separability by embedding Fisher-like objectives into the analytical framework. Empirical evaluations shows that SDAL achieves state-of-the-art performance while eliminating replay overhead and reducing privacy risks associated with historical data storage, offering a scalable paradigm for continuous learning in non-stationary environments.},
+note = {Just Accepted},
+journal = {ACM Trans. Knowl. Discov. Data},
+month = dec,
+keywords = {Time-Series Classification, Class-Incremental Learning, Numerical Stability, Analytic Learning}
+}
+```
 
 ## Contact
 For any issues/questions regarding the repo, please contact the following.
