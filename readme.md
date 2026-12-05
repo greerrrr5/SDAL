@@ -1,9 +1,9 @@
 <a name="readme-top"></a>
 # Spectral-Regulated Dual-Domain Analytic Learning for Time-Series Class-Incremental Learning
 
-Official PyTorch implementation of **[SDAL](https://doi.org/10.1145/3862856)**, accepted by ACM Transactions on Knowledge Discovery from Data (TKDD). Built upon the [TSCIL](https://github.com/zqiao11/TSCIL) benchmark framework, this repository provides a strictly replay-free, analytic continual learning solution for non-stationary time-series data, integrating Time-Frequency Representational Expansion (TFRE), Covariance Conditioning Regularization (CCR), and Recursive Discriminative Analytic Learning (RDAL) with Ray Tune hyperparameter optimization.
+Official PyTorch implementation of [SDAL](https://doi.org/10.1145/3862856), accepted by ACM Transactions on Knowledge Discovery from Data (TKDD). Built upon the [TSCIL](https://github.com/zqiao11/TSCIL) benchmark framework, this repository provides a strictly replay-free, analytic continual learning solution for non-stationary time-series data, integrating Time-Frequency Representational Expansion (TFRE), Covariance Conditioning Regularization (CCR), and Recursive Discriminative Analytic Learning (RDAL) with Ray Tune hyperparameter optimization.
 
-The overall architecture of **[SDAL](https://doi.org/10.1145/3862856)** is illustrated below:
+The overall architecture of [SDAL](https://doi.org/10.1145/3862856) is illustrated below:
 
 ![SDAL Framework](plot/SDAL.png)
 
@@ -32,7 +32,7 @@ The project utilizes two main data sources depending on the algorithm being exec
 
 ### 1. Data Path for SDAL
 
-For our proposed **[SDAL](https://doi.org/10.1145/3862856)** method, please use the combined time-frequency data:
+For our proposed [SDAL](https://doi.org/10.1145/3862856) method, please use the combined time-frequency data:
 
 * **Path:** `/data/savedrfft_K_combined_time/`
 * **Processing Note:** The data for SDAL can be processed using the functions defined in `fft_func.py`. The specific implementation and transformation logic are integrated within the individual data processing scripts in `data/` for each dataset.
@@ -48,7 +48,7 @@ For reproducing other algorithms (including AnaCP and DSAL), please use the stan
 
 ### 1. Proposed Method: SDAL
 
-To run the experiments for the **[SDAL](https://doi.org/10.1145/3862856)** method:
+To run the experiments for the [SDAL](https://doi.org/10.1145/3862856) method:
 
 1. Open `utils/setup_elements.py`.
 2. Ensure the `data_path` dictionary points to the `/data/savedrfft_K_combined_time/` directories (uncomment the corresponding lines).
