@@ -3,7 +3,7 @@
 
 This is the official PyTorch implementation of our ACM TKDD 2026 paper: **[Spectral-Regulated Dual-Domain Analytic Learning for Time-Series Class-Incremental Learning (SDAL)](https://doi.org/10.1145/3862856)**.
 
-[SDAL](https://doi.org/10.1145/3862856) is a replay-free analytic continual learning framework for time-series classification, consisting of three main modules: Time-Frequency Representational Expansion (TFRE), Covariance Conditioning Regularization (CCR), and Recursive Discriminative Analytic Learning (RDAL). 
+[SDAL](https://doi.org/10.1145/3862856) is a replay-free analytic continual learning framework for time-series classification, consisting of three main modules: Time-Frequency Representational Expansion (TFRE), Covariance Conditioning Specrtral Regularization (CCR), and Recursive Discriminative Analytic Learning (RDAL). 
 
 The overall architecture of [SDAL](https://doi.org/10.1145/3862856) is illustrated below:
 
