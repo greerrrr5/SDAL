@@ -1,16 +1,8 @@
 # -*- coding: utf-8 -*-
 """
-Implementation of the ACIL [1] and the G-ACIL [2].
-The G-ACIL is a generalization of the ACIL in the generalized setting.
-For the popular setting, the G-ACIL is equivalent to the ACIL.
-
+Implementation of the SDAL[1].
 References:
-[1] Zhuang, Huiping, et al.
-    "ACIL: Analytic class-incremental learning with absolute memorization and privacy protection."
-    Advances in Neural Information Processing Systems 35 (2022): 11602-11614.
-[2] Zhuang, Huiping, et al.
-    "G-ACIL: Analytic Learning for Exemplar-Free Generalized Class Incremental Learning"
-    arXiv preprint arXiv:2403.15706 (2024).
+[1] Liu J, Gao Z, Zhang X, et al. Spectral-Regulated Dual-Domain Analytic Learning for Time-Series Class-Incremental Learning[J]. ACM Transactions on Knowledge Discovery from Data, 2026.
 """
 
 import torch

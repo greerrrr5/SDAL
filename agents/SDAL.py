@@ -141,7 +141,7 @@ class SDALLearner(BaseLearner):
             x, y = x.to(self.args.device), y.to(self.args.device)
             if y.size == 1:
                 y.unsqueeze()
-            self.rdal.fit(x, y, increase_size = len(self.classes_in_task))
+            self.rdal.fit(x, y)
         self.rdal.update()
         #- GPU experiment 2 -#
         if self.args.GPU:
