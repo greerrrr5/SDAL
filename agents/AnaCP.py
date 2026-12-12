@@ -37,11 +37,8 @@ class AnaCPLearner(BaseLearner):
     def learn_task(self, task, task_stream):
         (x_train, y_train), (x_val, y_val), _ = task
         self.before_task(y_train)
-        # ##================== GPU 显存测量改造 ==================##
         if self.args.GPU and torch.cuda.is_available():
-            # 进入新任务前彻底重置显存跟踪，抹平上一任务的残留缓存底噪
             torch.cuda.reset_peak_memory_stats(self.args.device)
-        # ##======================================================##
     
         if self.task_now == 0:
             self.num_tasks = task_stream.n_tasks
@@ -49,7 +46,6 @@ class AnaCPLearner(BaseLearner):
                               'test': np.zeros((self.num_tasks, self.num_tasks))}
             print(f"[DEBUG] Initialized Acc_tasks matrix for {self.num_tasks} tasks")
 
-        # 【新增逻辑】维护原始标签的顺序
         current_unique = np.unique(y_train)
         for label in current_unique:
             if label not in self.all_learned_labels:
@@ -57,7 +53,6 @@ class AnaCPLearner(BaseLearner):
         train_dataloader = Dataloader_from_numpy(x_train, y_train, self.args.batch_size, shuffle=False)
         val_dataloader = Dataloader_from_numpy(x_val, y_val, self.args.batch_size, shuffle=False) 
         if self.task_now == 0:
-            ##################base_training###################
             params = self.model.parameters()
             self.optimizer = set_optimizer(self.model, self.args, task_now=self.task_now)
             self.scheduler = lr_scheduler.OneCycleLR(optimizer=self.optimizer,
@@ -91,16 +86,12 @@ class AnaCPLearner(BaseLearner):
             #- GPU experiment 1 -#
             if self.args.GPU:
                 self.stop_and_record_timer('base_backbone_time')
-                # ##================== 显存测量补丁 1 ==================##
                 if hasattr(self, 'record_current_task_peak_memory'):
                     self.record_current_task_peak_memory()
-                # ##====================================================##
             self.model.load_state_dict(torch.load(self.ckpt_path, map_location=self.args.device))
                         
-        ##################feature_extraction###################
         if self.args.GPU and torch.cuda.is_available():
                 torch.cuda.reset_peak_memory_stats(self.args.device)
-        #- GPU experiment 2 -#
         if self.args.GPU:
             self.start_gpu_timer()
         all_features, all_labels = [], []
@@ -113,17 +104,14 @@ class AnaCPLearner(BaseLearner):
                 all_labels.append(labels.numpy())
         X = np.concatenate(all_features, axis=0)
         Y = np.concatenate(all_labels, axis=0)
-        # 执行更新
         
         self.ana_engine.update(X, Y)
-        #- GPU experiment 2 -#
         if self.args.GPU:
             self.stop_and_record_timer(key=None, is_incremental=True)
             if hasattr(self, 'record_current_task_peak_memory'):
                 self.record_current_task_peak_memory()
         print(f"DEBUG: AnaCP Classes Learned so far: {self.all_learned_labels}")
 
-        # 保存并结束
         os.makedirs(os.path.dirname(self.ckpt_path), exist_ok=True)
         torch.save(self.model.state_dict(), self.ckpt_path)
 
@@ -176,28 +164,22 @@ class AnaCPLearner(BaseLearner):
         acc = 100. * (correct / total)
         return 0.0, acc
 
-    # def train_epoch(self, dataloader, epoch):
-    #     return 0.0, 0.0
     def train_epoch(self, dataloader, epoch):
         """在初始化阶段执行基础训练"""        
         total = 0
         correct = 0
-        epoch_total_loss = 0.0  # 统一命名为total_loss
-        epoch_ce_loss = 0.0      # 交叉熵损失
-        epoch_decorr_loss = 0.0  # 解相关损失
+        epoch_total_loss = 0.0  
+        epoch_ce_loss = 0.0    
+        epoch_decorr_loss = 0.0  
         batch_count = 0
 
-        # 初始化解相关损失计算器（如果需要）
         decorr_criterion = None
-        # if self.args.Normdecorr:
-        #     decorr_criterion = NormDecorrelationLoss(lambda_decorr=self.args.lambda_Normdecorr)
         self.model.train()
 
         for batch_id, (x, y) in enumerate(dataloader):
             x, y = x.to(self.device), y.to(self.device)
             total += y.size(0)
 
-            # 处理y维度
             if y.size == 1:
                 y.unsqueeze()
 
@@ -208,11 +190,9 @@ class AnaCPLearner(BaseLearner):
                 ce_loss = self.criterion(outputs, y)
                 total_loss, ce_loss_val, decorr_loss = decorr_criterion(features, ce_loss)
 
-                # 反向传播
                 total_loss.backward()
                 self.optimizer_step(epoch)
 
-                # 累加损失
                 epoch_total_loss += total_loss.item()
                 epoch_ce_loss += ce_loss_val.item()
                 epoch_decorr_loss += decorr_loss.item()
@@ -221,16 +201,13 @@ class AnaCPLearner(BaseLearner):
                 ce_loss.backward()
                 self.optimizer_step(epoch)
 
-                # 累加损失（这种情况下总损失就是CE损失）
                 epoch_total_loss += ce_loss.item()
                 epoch_ce_loss += ce_loss.item()
 
-            # 计算准确率
             prediction = torch.argmax(outputs, dim=1)
             batch_correct = prediction.eq(y).sum().item()
             correct += batch_correct
 
-        # 计算平均值
         avg_total_loss = epoch_total_loss /  (batch_id+1)  if batch_count > 0 else 0.0
         avg_ce_loss = epoch_ce_loss /  (batch_id+1)  if batch_count > 0 else 0.0
         avg_decorr_loss = epoch_decorr_loss /  (batch_id+1)  if batch_count > 0 else 0.0
@@ -240,12 +217,11 @@ class AnaCPLearner(BaseLearner):
     def cross_entropy_epoch_runforval(self, dataloader, epoch=None, mode='train'):
         total = 0
         correct = 0
-        epoch_total_loss = 0  # 总损失
-        epoch_ce_loss = 0     # 交叉熵损失
-        epoch_decorr_loss = 0 # 解相关损失
+        epoch_total_loss = 0  
+        epoch_ce_loss = 0     
+        epoch_decorr_loss = 0 
         batch_count = 0
 
-        # 初始化解相关损失计算器（如果需要）
         decorr_criterion = None
         self.model.eval()
 
@@ -260,15 +236,12 @@ class AnaCPLearner(BaseLearner):
                 outputs = self.model(x)
                 ce_loss = self.criterion(outputs, y)
 
-                # 累加交叉熵损失
                 epoch_ce_loss += ce_loss.item()
                 epoch_total_loss += ce_loss.item()
 
-            # 计算准确率
             prediction = torch.argmax(outputs, dim=1)
             correct += prediction.eq(y).sum().item()
 
-        # 计算平均值
         avg_total_loss = epoch_total_loss / (batch_id+1) 
         avg_ce_loss = epoch_ce_loss / (batch_id+1)  if batch_count > 0 else 0.0
         avg_decorr_loss = epoch_decorr_loss / (batch_id+1)  if batch_count > 0 else 0.0
