@@ -55,23 +55,23 @@ class SDAL(torch.nn.Module):
             **factory_kwargs
         )
         self.eval()
+        
     @torch.no_grad()
     def feature_expansion(self, X: torch.Tensor) -> torch.Tensor:
-        # 注意：Backbone 输出通常是 float32，Buffer 计算通常需要 float64 (dtype)
         out = self.backbone(X)
         return self.buffer(out.to(self.analytic_linear.weight.dtype))
+        
     @torch.no_grad()
     def forward(self, X: torch.Tensor) -> torch.Tensor:
         return self.analytic_linear(self.feature_expansion(X))
+        
     @torch.no_grad()
     def fit(self, X: torch.Tensor, y: torch.Tensor, **kwargs) -> None:
-        # 这里的 num_classes 需要根据实际情况动态获取或在外部指定
-        # 如果 y 的最大值超过了当前的输出维度，one_hot 会自动生成更长的向量
         Y = torch.nn.functional.one_hot(y)
-        X_expanded = self.feature_expansion(X)
-        self.analytic_linear.fit(X_expanded, Y)
+        X = self.feature_expansion(X)
+        self.analytic_linear.fit(X, Y)
+        
     @torch.no_grad()
     def update(self) -> None:
-        """任务结束后的状态更新（如果线性层有相关逻辑）"""
         if hasattr(self.analytic_linear, 'update'):
             self.analytic_linear.update()
