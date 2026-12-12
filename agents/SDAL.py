@@ -24,17 +24,16 @@ class SDALLearner(BaseLearner):
         super().__init__(model, args)
         self.args=args
         self.criterion = torch.nn.CrossEntropyLoss(label_smoothing=args.label_smoothing).to(args.device, non_blocking=True)
-        # 初始化 task 相关属性
         self.num_tasks = -1
         self.task_now = -1
         args.tsne = False
         self.Acc_tasks = {'valid': {}, 'test': {}}
-        self.spectrum_history = []  # 每个任务后的特征谱数据
-        self.training_mse_history = []  # 每个任务后的训练MSE损失
-        self.final_test_acc_history = []  # 每个任务后的最终测试精度
-        # 保持原有的临时列表（用于当前任务）
+        self.spectrum_history = []  
+        self.training_mse_history = []  
+        self.final_test_acc_history = [] 
+        
         if self.cf_matrix:
-            self.y_pred_cf, self.y_true_cf = [], []  # Collected results for Confusion matrix
+            self.y_pred_cf, self.y_true_cf = [], []  
         if not self.args.tune:
             self.ckpt_path = args.exp_path + '/ckpt_r{}.pt'.format(self.run_id)
         else:
@@ -51,12 +50,8 @@ class SDALLearner(BaseLearner):
         assert n_new_classes > 1, "A task must contain more than 1 class"
         if self.args.verbose:
             print('\n--> Task {}: {} classes in total'.format(self.task_now, len(self.learned_classes + self.classes_in_task)))
-        # ##================== GPU 显存测量改造 ==================##
         if self.args.GPU and torch.cuda.is_available():
-            # 进入新任务前彻底重置显存跟踪，抹平上一任务的残留缓存底噪
             torch.cuda.reset_peak_memory_stats(self.args.device)
-        # ##======================================================##
-        
         torch.cuda.empty_cache()
             
     def learn_task(self, task):
@@ -65,9 +60,7 @@ class SDALLearner(BaseLearner):
         train_dataloader = Dataloader_from_numpy(x_train, y_train, self.args.batch_size, shuffle=True)
         val_dataloader = Dataloader_from_numpy(x_val, y_val, self.args.batch_size, shuffle=False) 
         
-        if self.task_now == 0:
-            # if self.args.base_train:
-            # rdal base_training set-up
+        if self.task_now == 0
             if self.args.separate_decay:
                 params = set_weight_decay(self.model, self.args.weight_decay)
             else:
@@ -82,8 +75,7 @@ class SDALLearner(BaseLearner):
                 patience = self.args.patience
             else:
                 patience = 1000000
-            early_stopping = EarlyStopping(path=self.ckpt_path, patience=patience, mode='min', verbose=False)                
-            #- GPU experiment 1 -#
+            early_stopping = EarlyStopping(path=self.ckpt_path, patience=patience, mode='min', verbose=False)        
             if self.args.GPU:
                 self.start_gpu_timer()
             for epoch in range(self.args.epochs):
@@ -101,19 +93,13 @@ class SDALLearner(BaseLearner):
                     if self.args.verbose:
                         print("Early stopping")
                     break
-            #- GPU experiment 1 -#
             if self.args.GPU:
                 self.stop_and_record_timer('base_backbone_time')
-                # ##================== 显存测量补丁 1 ==================##
                 if hasattr(self, 'record_current_task_peak_memory'):
                     self.record_current_task_peak_memory()
-                # ##====================================================##
-            # else:# 不基础训练也保存pt
-            #     torch.save(self.model.state_dict(), self.ckpt_path)       
             self.model.load_state_dict(torch.load(self.ckpt_path, map_location=self.args.device))
             torch.cuda.empty_cache()          
             if self.model.input_norm is not None:
-                # 按照数据流顺序：先 norm，再 encoder
                 self.combined_backbone = nn.Sequential(
                     self.model.input_norm,
                     self.model.encoder
@@ -143,31 +129,26 @@ class SDALLearner(BaseLearner):
                 y.unsqueeze()
             self.rdal.fit(x, y)
         self.rdal.update()
-        #- GPU experiment 2 -#
         if self.args.GPU:
             self.stop_and_record_timer(key=None, is_incremental=True)
             if hasattr(self, 'record_current_task_peak_memory'):
                 self.record_current_task_peak_memory()
     
     def evaluate(self, task_stream, path=None):
-        """评估增量学习任务，完全排除task0"""
-        if self.task_now == 0:  # 基础训练完成后初始化
+        if self.task_now == 0: 
             self.num_tasks = task_stream.n_tasks
-            # 初始化矩阵时排除task0，所以矩阵大小是 (num_tasks-1) x (num_tasks-1)
             self.Acc_tasks = {'valid': np.zeros((self.num_tasks, self.num_tasks)),
                               'test': np.zeros((self.num_tasks, self.num_tasks))}
         self.rdal.eval()
         eval_modes = ['valid', 'test']
         
         for mode in eval_modes:
-            #- GPU experiment 3 -#
             if mode == 'test' and self.args.GPU:
                 self.start_gpu_timer()
                 
             if self.args.verbose:
                 print('\n ======== Evaluate on {} set ========'.format(mode))
             for i in range(self.task_now + 1):
-                # 获取评估数据 - 注意：task_stream.tasks的索引可能需要调整
                 (x_eval, y_eval) = task_stream.tasks[i][1] if mode == 'valid' else task_stream.tasks[i][2]
                 eval_dataloader_i = Dataloader_from_numpy(x_eval, y_eval, self.batch_size, shuffle=False)
 
@@ -179,16 +160,14 @@ class SDALLearner(BaseLearner):
                 if self.args.verbose:
                     print('Task {}: Accuracy == {}, Test CE Loss == {} ;'.format(i, eval_acc_i, eval_loss_i))
                 self.Acc_tasks[mode][self.task_now][i] = np.around(eval_acc_i, decimals=2)
-            #- GPU experiment 3 -#
             if mode == 'test' and self.args.GPU:
                 self.stop_and_record_timer(key=None, is_inference=True)
                 
-            # 打印精度矩阵
             if self.task_now + 1== self.num_tasks and self.args.verbose:
                 with np.printoptions(suppress=True):
                     print('Accuracy matrix of all tasks:')
                     print(self.Acc_tasks[mode])
-                if mode == 'test'and self.args.GPU:  # 确保只在全量测试完打包一次，规避 valid 的干扰
+                if mode == 'test'and self.args.GPU: 
                     cost_data = {
                         'base_backbone_bp_time': self.base_backbone_time,
                         'task_0_base_analytic_time': self.incremental_update_times[0],
@@ -200,7 +179,6 @@ class SDALLearner(BaseLearner):
                     pkl_name = f'/cost_stats_r{self.run_id}.pkl' if not self.args.tune else f'/cost_stats_{os.getpid()}_r{self.run_id}.pkl'
                     save_path = self.args.exp_path + pkl_name
                     save_pickle(cost_data, save_path)
-        # TSNE可视化
         if self.args.tsne and not self.args.tune:
             tsne_path = path + 't{}'.format(self.task_now)
             super().feature_space_tsne_visualization(task_stream, path=tsne_path)
@@ -208,7 +186,7 @@ class SDALLearner(BaseLearner):
     def cross_entropy_epoch_run(self, dataloader, epoch=None, mode='val'):
         total = 0
         correct = 0
-        epoch_total_loss = 0  # 总损失
+        epoch_total_loss = 0
         batch_count = 0
 
         self.rdal.eval()
@@ -222,14 +200,11 @@ class SDALLearner(BaseLearner):
             with torch.no_grad():
                 outputs = self.rdal(x)
                 ce_loss = self.criterion(outputs, y)
-                # 验证模式下，总损失就是交叉熵损失
                 epoch_total_loss += ce_loss.item()
 
-            # 计算准确率
             prediction = torch.argmax(outputs, dim=1)
             correct += prediction.eq(y).sum().item()
 
-               # 计算平均值
         avg_total_loss = epoch_total_loss / (batch_id+1) 
         epoch_acc = 100. * (correct / total) if total > 0 else 0.0
 
@@ -238,8 +213,8 @@ class SDALLearner(BaseLearner):
     def cross_entropy_epoch_runforval(self, dataloader, epoch=None, mode='val'):
         total = 0
         correct = 0
-        epoch_total_loss = 0  # 总损失
-        epoch_ce_loss = 0     # 交叉熵损失
+        epoch_total_loss = 0  
+        epoch_ce_loss = 0     
         batch_count = 0
         self.model.eval()
 
@@ -253,16 +228,12 @@ class SDALLearner(BaseLearner):
                 outputs = self.model(x)
                 ce_loss = self.criterion(outputs, y)
 
-                # 累加交叉熵损失
                 epoch_ce_loss += ce_loss.item()
-                # 验证模式下，总损失就是交叉熵损失
                 epoch_total_loss += ce_loss.item()
 
-            # 计算准确率
             prediction = torch.argmax(outputs, dim=1)
             correct += prediction.eq(y).sum().item()
 
-        # 计算平均值
         avg_total_loss = epoch_total_loss / (batch_id+1) 
         epoch_acc = 100. * (correct / total) if total > 0 else 0.0
 
@@ -272,9 +243,9 @@ class SDALLearner(BaseLearner):
         """在初始化阶段执行基础训练fortrain"""        
         total = 0
         correct = 0
-        epoch_total_loss = 0.0  # 统一命名为total_loss
-        epoch_ce_loss = 0.0      # 交叉熵损失
-        epoch_decorr_loss = 0.0  # 解相关损失
+        epoch_total_loss = 0.0 
+        epoch_ce_loss = 0.0    
+        epoch_decorr_loss = 0.0 
         decorr_criterion = NormDecorrelationLoss(lambda_decorr=self.args.lambda_Normdecorr)
 
         self.model.train()
@@ -283,44 +254,35 @@ class SDALLearner(BaseLearner):
             x, y = x.to(self.device), y.to(self.device)
             total += y.size(0)
 
-            # 处理y维度
             if y.size == 1:
                 y.unsqueeze()
 
             self.optimizer.zero_grad()
             outputs = self.model(x)
 
-            # 获取特征（假设您的模型有encoder方法）
             features = self.model.feature(x)
             ce_loss = self.criterion(outputs, y)
             total_loss, ce_loss_val, decorr_loss = decorr_criterion(features, ce_loss)
 
-            # 反向传播
             total_loss.backward()
             self.optimizer_step(epoch)
 
-            # 累加损失
             epoch_total_loss += total_loss.item()
             epoch_ce_loss += ce_loss_val.item()
             epoch_decorr_loss += decorr_loss.item()
 
-            # 计算准确率
             prediction = torch.argmax(outputs, dim=1)
             batch_correct = prediction.eq(y).sum().item()
             correct += batch_correct
 
-        # 计算平均值
         avg_total_loss = epoch_total_loss /  (batch_id+1)  
         avg_ce_loss = epoch_ce_loss /  (batch_id+1)  
         avg_decorr_loss = epoch_decorr_loss /  (batch_id+1) 
         epoch_acc = 100. * (correct / total) if total > 0 else 0.0
 
-        # 根据是否启用解相关损失返回不同的值
         if decorr_criterion is not None:
-            # 返回4个值：总损失、CE损失、解相关损失、准确率
             return avg_total_loss, avg_ce_loss, avg_decorr_loss, epoch_acc
         else:
-            # 返回2个值：总损失、准确率（这种情况下总损失=CE损失）
             return avg_total_loss, None, None,epoch_acc
         
     def test_for_cf_matrix(self, dataloader):
@@ -329,7 +291,6 @@ class SDALLearner(BaseLearner):
         epoch_loss = 0.0
         ce_loss = torch.nn.CrossEntropyLoss()
         
-        # 使用rdal进行评估
         self.rdal.eval()
 
         for batch_id, (x, y) in enumerate(dataloader):
@@ -345,14 +306,13 @@ class SDALLearner(BaseLearner):
     
                 predictions = (torch.max(torch.exp(outputs), 1)[1]).data.cpu().numpy()
                 labels = y.data.cpu().numpy()
-                self.y_pred_cf.extend(predictions)  # Save Prediction
-                self.y_true_cf.extend(labels)  # Save Truth
-
+                self.y_pred_cf.extend(predictions)  
+                self.y_true_cf.extend(labels)  
             epoch_loss += step_loss
             prediction = torch.argmax(outputs, dim=1)
             correct += prediction.eq(y).sum().item()
         
         epoch_acc = 100.0 * (correct / total)
-        epoch_loss /= (batch_id + 1)  # avg loss of a mini batch
+        epoch_loss /= (batch_id + 1)  
     
         return epoch_loss, epoch_acc
