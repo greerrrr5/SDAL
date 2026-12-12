@@ -25,16 +25,14 @@ class MiniRocketLearner(BaseLearner):
         super().__init__(model, args)
         self.args=args
         self.criterion = torch.nn.CrossEntropyLoss(label_smoothing=args.label_smoothing).to(args.device, non_blocking=True)
-        # 初始化 task 相关属性
         self.num_tasks = -1
         self.task_now = -1
         args.tsne = False
         self.Acc_tasks = {'valid': {}, 'test': {}}
-        self.training_mse_history = []  # 每个任务后的训练MSE损失
-        self.final_test_acc_history = []  # 每个任务后的最终测试精度
+        self.training_mse_history = []  
+        self.final_test_acc_history = []  
         # minirocket
         self.minirocket_parameters = None
-        # 保持原有的临时列表（用于当前任务）
         if self.cf_matrix:
             self.y_pred_cf, self.y_true_cf = [], []  # Collected results for Confusion matrix
         # ToDO: Consider the case that class order can change!
@@ -55,23 +53,19 @@ class MiniRocketLearner(BaseLearner):
         (x_train, y_train), (x_val, y_val), _ = task
         self.before_task(y_train)
        
-        ################################## rocket ################################## 
         x_train = x_train.astype(np.float32)
         x_val = x_val.astype(np.float32)
         if x_train.ndim == 3 and x_train.shape[1] > x_train.shape[2]: 
             # 举例：如果是 [Batch, 128, 9] -> 转为 [Batch, 9, 128]
             x_train = np.transpose(x_train, (0, 2, 1))
             x_val = np.transpose(x_val, (0, 2, 1))
-        # =========================================================================
         if self.task_now == 0:
             num_kernels = getattr(self.args, "num_kernels", 10000)
             if self.args.verbose:
                 print(f"[MiniRocket] Initializing Multivariate parameters with {num_kernels} kernels...")
             
-            # fit_minirocket 会返回多变量核的全部权重、偏置分位数以及随机通道组合元组
             self.minirocket_parameters = fit_minirocket(x_train, num_features=num_kernels)
             
-            # 动态跑一次 transform，以精准获取多变量特征变换后的确切维度（输出层宽度）
             dummy_feat = transform_minirocket(x_train[:2], self.minirocket_parameters)
             self.rocket_feat_dim = dummy_feat.shape[-1]
             
@@ -122,44 +116,35 @@ class MiniRocketLearner(BaseLearner):
             x, y = x.to(self.device), y.to(self.device)
             total += y.size(0)
 
-            # 处理y维度
             if y.size == 1:
                 y.unsqueeze()
 
             self.optimizer.zero_grad()
             outputs = self.model(x)
 
-            # 获取特征（假设您的模型有encoder方法）
             features = self.model.feature(x)
             ce_loss = self.criterion(outputs, y)
             total_loss, ce_loss_val, decorr_loss = decorr_criterion(features, ce_loss)
 
-            # 反向传播
             total_loss.backward()
             self.optimizer_step(epoch)
 
-            # 累加损失
             epoch_total_loss += total_loss.item()
             epoch_ce_loss += ce_loss_val.item()
             epoch_decorr_loss += decorr_loss.item()
 
-            # 计算准确率
             prediction = torch.argmax(outputs, dim=1)
             batch_correct = prediction.eq(y).sum().item()
             correct += batch_correct
 
-        # 计算平均值
         avg_total_loss = epoch_total_loss /  (batch_id+1)  if batch_count > 0 else 0.0
         avg_ce_loss = epoch_ce_loss /  (batch_id+1)  if batch_count > 0 else 0.0
         avg_decorr_loss = epoch_decorr_loss /  (batch_id+1)  if batch_count > 0 else 0.0
         epoch_acc = 100. * (correct / total) if total > 0 else 0.0
 
-        # 根据是否启用解相关损失返回不同的值
         if decorr_criterion is not None:
-            # 返回4个值：总损失、CE损失、解相关损失、准确率
             return avg_total_loss, avg_ce_loss, avg_decorr_loss, epoch_acc
         else:
-            # 返回2个值：总损失、准确率（这种情况下总损失=CE损失）
             return avg_total_loss, None, None,epoch_acc
     def cross_entropy_epoch_run(self, dataloader, epoch=None, mode='val'):
         total = 0
@@ -178,14 +163,11 @@ class MiniRocketLearner(BaseLearner):
             with torch.no_grad():
                 outputs = self.rdal(x)
                 ce_loss = self.criterion(outputs, y)
-                # 验证模式下，总损失就是交叉熵损失
                 epoch_total_loss += ce_loss.item()
 
-            # 计算准确率
             prediction = torch.argmax(outputs, dim=1)
             correct += prediction.eq(y).sum().item()
 
-               # 计算平均值
         avg_total_loss = epoch_total_loss / (batch_id+1) 
         epoch_acc = 100. * (correct / total) if total > 0 else 0.0
 
@@ -194,8 +176,8 @@ class MiniRocketLearner(BaseLearner):
     def cross_entropy_epoch_runforval(self, dataloader, epoch=None, mode='val'):
         total = 0
         correct = 0
-        epoch_total_loss = 0  # 总损失
-        epoch_ce_loss = 0     # 交叉熵损失
+        epoch_total_loss = 0  
+        epoch_ce_loss = 0     
         batch_count = 0
         self.model.eval()
 
@@ -209,16 +191,12 @@ class MiniRocketLearner(BaseLearner):
                 outputs = self.model(x)
                 ce_loss = self.criterion(outputs, y)
 
-                # 累加交叉熵损失
                 epoch_ce_loss += ce_loss.item()
-                # 验证模式下，总损失就是交叉熵损失
                 epoch_total_loss += ce_loss.item()
 
-            # 计算准确率
             prediction = torch.argmax(outputs, dim=1)
             correct += prediction.eq(y).sum().item()
 
-        # 计算平均值
         avg_total_loss = epoch_total_loss / (batch_id+1) 
         epoch_acc = 100. * (correct / total) if total > 0 else 0.0
 
@@ -226,9 +204,8 @@ class MiniRocketLearner(BaseLearner):
            
     def evaluate(self, task_stream, path=None):
         """评估增量学习任务，完全排除task0"""
-        if self.task_now == 0:  # 基础训练完成后初始化
+        if self.task_now == 0:  
             self.num_tasks = task_stream.n_tasks
-            # 初始化矩阵时排除task0，所以矩阵大小是 (num_tasks-1) x (num_tasks-1)
             self.Acc_tasks = {'valid': np.zeros((self.num_tasks, self.num_tasks)),
                               'test': np.zeros((self.num_tasks, self.num_tasks))}
         self.rdal.eval()
@@ -238,16 +215,12 @@ class MiniRocketLearner(BaseLearner):
             if self.args.verbose:
                 print('\n ======== Evaluate on {} set ========'.format(mode))
             for i in range(self.task_now + 1):
-                # 获取评估数据 - 注意：task_stream.tasks的索引可能需要调整
                 (x_eval_raw, y_eval) = task_stream.tasks[i][1] if mode == 'valid' else task_stream.tasks[i][2]
-                # minirocket #
                 x_eval_raw = x_eval_raw.astype(np.float32)
                 if x_eval_raw.ndim == 3 and x_eval_raw.shape[1] > x_eval_raw.shape[2]:
                     x_eval_raw = np.transpose(x_eval_raw, (0, 2, 1))
                 x_eval_rocket = transform_minirocket(x_eval_raw, self.minirocket_parameters)    
                 eval_dataloader_i = Dataloader_from_numpy(x_eval_rocket, y_eval, self.batch_size, shuffle=False)
-                #########
-                # eval_dataloader_i = Dataloader_from_numpy(x_eval, y_eval, self.batch_size, shuffle=False)
 
                 if self.cf_matrix and self.task_now+1 == self.num_tasks and mode == 'test': 
                     eval_loss_i, eval_acc_i = self.test_for_cf_matrix(eval_dataloader_i)
@@ -258,12 +231,10 @@ class MiniRocketLearner(BaseLearner):
                     print('Task {}: Accuracy == {}, Test CE Loss == {} ;'.format(i, eval_acc_i, eval_loss_i))
                 self.Acc_tasks[mode][self.task_now][i] = np.around(eval_acc_i, decimals=2)
 
-            # 打印精度矩阵
             if self.task_now + 1== self.num_tasks and self.args.verbose:
                 with np.printoptions(suppress=True):
                     print('Accuracy matrix of all tasks:')
                     print(self.Acc_tasks[mode])
-        # TSNE可视化
         if self.args.tsne and not self.args.tune:
             tsne_path = path + 't{}'.format(self.task_now)
             super().feature_space_tsne_visualization(task_stream, path=tsne_path)
@@ -271,8 +242,8 @@ class MiniRocketLearner(BaseLearner):
     def cross_entropy_epoch_run(self, dataloader, epoch=None, mode='val'):
         total = 0
         correct = 0
-        epoch_total_loss = 0  # 总损失
-        epoch_ce_loss = 0     # 交叉熵损失
+        epoch_total_loss = 0 
+        epoch_ce_loss = 0     
         batch_count = 0
 
         self.rdal.eval()
@@ -286,14 +257,11 @@ class MiniRocketLearner(BaseLearner):
             with torch.no_grad():
                 outputs = self.rdal(x)
                 ce_loss = self.criterion(outputs, y)
-                # 验证模式下，总损失就是交叉熵损失
                 epoch_total_loss += ce_loss.item()
 
-            # 计算准确率
             prediction = torch.argmax(outputs, dim=1)
             correct += prediction.eq(y).sum().item()
 
-               # 计算平均值
         avg_total_loss = epoch_total_loss / (batch_id+1) 
         epoch_acc = 100. * (correct / total) if total > 0 else 0.0
 
@@ -305,7 +273,6 @@ class MiniRocketLearner(BaseLearner):
         epoch_loss = 0.0
         ce_loss = torch.nn.CrossEntropyLoss()
         
-        # 使用rdal进行评估
         self.rdal.eval()
 
         for batch_id, (x, y) in enumerate(dataloader):
@@ -321,14 +288,14 @@ class MiniRocketLearner(BaseLearner):
     
                 predictions = (torch.max(torch.exp(outputs), 1)[1]).data.cpu().numpy()
                 labels = y.data.cpu().numpy()
-                self.y_pred_cf.extend(predictions)  # Save Prediction
-                self.y_true_cf.extend(labels)  # Save Truth
+                self.y_pred_cf.extend(predictions)  
+                self.y_true_cf.extend(labels)
 
             epoch_loss += step_loss
             prediction = torch.argmax(outputs, dim=1)
             correct += prediction.eq(y).sum().item()
         
         epoch_acc = 100.0 * (correct / total)
-        epoch_loss /= (batch_id + 1)  # avg loss of a mini batch
+        epoch_loss /= (batch_id + 1)  
     
         return epoch_loss, epoch_acc
